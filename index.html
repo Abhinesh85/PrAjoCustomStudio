@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("prajo:theme") || "navy"); } catch (e) { document.documentElement.setAttribute("data-theme", "navy"); }</script>
 <style id="antiFrame">html{display:none!important}</style>
 <script>/* refuse to be shown inside another website (clickjacking) */ if (self === top) document.getElementById("antiFrame").remove(); else top.location = self.location;</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
@@ -55,6 +56,9 @@ img { max-width: 100%; }
   --f-display: "Sora", "Avenir Next", system-ui, sans-serif;
   --f-body: "Manrope", "Helvetica Neue", system-ui, sans-serif;
   --r: 14px;
+  --nav: #15161a;
+  --hi: #f6a64a;
+  --glow: rgba(242, 138, 36, .2);
 }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
@@ -65,9 +69,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .num { font-variant-numeric: tabular-nums; }
 
 header.hero {
-  background: linear-gradient(135deg, var(--saffron-deep), var(--saffron) 70%, #f6a64a);
+  background: linear-gradient(135deg, var(--saffron-deep), var(--saffron) 70%, var(--hi));
   border-radius: 0 0 26px 26px;
-  box-shadow: 0 10px 30px rgba(242, 138, 36, .18);
+  box-shadow: 0 10px 30px var(--glow);
   color: #fff;
 }
 .hero-in { max-width: 1120px; margin: 0 auto; padding-block: calc(22px + env(safe-area-inset-top, 0px)) 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
@@ -79,7 +83,7 @@ header.hero {
 .hero-figure .big { font-family: var(--f-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.02em; }
 .hero-figure .cap { font-size: 13px; opacity: .92; margin-top: 4px; }
 
-nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: #15161a; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: var(--nav); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 nav.tabs button { flex: 1; background: none; border: 0; padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
 nav.tabs button svg { width: 22px; height: 22px; }
 nav.tabs button[aria-selected="true"] { color: var(--saffron); }
@@ -107,7 +111,7 @@ section.view[hidden] { display: none; }
 label.f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 label.f > span { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 input.in, select.in, textarea.in { width: 100%; background: var(--field); border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; font-size: 16px; min-width: 0; }
-input.in:focus, select.in:focus, textarea.in:focus { outline: none; border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(242, 138, 36, .2); }
+input.in:focus, select.in:focus, textarea.in:focus { outline: none; border-color: var(--saffron); box-shadow: 0 0 0 3px var(--glow); }
 .hint { font-size: 13px; color: var(--muted); margin: -4px 0 0; }
 .hint b { color: var(--fg); }
 .pill-note { background: var(--tint); color: var(--saffron); border-radius: 10px; padding: 10px 13px; font-size: 14px; font-weight: 600; }
@@ -361,6 +365,102 @@ nav.tabs button { position: relative; }
 .oactions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .oactions .in { width: auto; max-width: 170px; padding: 7px 10px; font-size: 14px; }
 .oactions .btn.danger { margin-left: auto; }
+
+
+/* Colour themes: each one only swaps the variables above. Saffron (no attribute) is the original look. */
+:root[data-theme="navy"] { --bg: #0a1120; --card: #111b30; --field: #0c1526; --line: #22314d; --fg: #f2ecde; --muted: #98a3ba; --saffron: #d9ab4f; --saffron-deep: #a97b20; --hi: #ecc977; --leaf: #4ec9a0; --leaf-soft: #12302b; --danger: #ff7070; --danger-soft: #3a1a22; --gold: #e9c477; --gold-soft: #2a2414; --tint: #1b2b49; --nav: #0d1830; --glow: rgba(217, 171, 79, .22); }
+:root[data-theme="ocean"] { --bg: #0a1316; --card: #11202a; --field: #0c1920; --line: #1f3540; --fg: #e8f1f4; --muted: #8fa8b3; --saffron: #38bdf8; --saffron-deep: #0b6aa8; --hi: #7dd3fc; --leaf: #34d399; --leaf-soft: #123329; --danger: #ff7a7a; --danger-soft: #3a1a1f; --gold: #fbbf24; --gold-soft: #2a2414; --tint: #0f2c3d; --nav: #0d1a20; --glow: rgba(56, 189, 248, .22); }
+:root[data-theme="plum"] { --bg: #120e16; --card: #1b1522; --field: #150f1b; --line: #2f2439; --fg: #f1e9f4; --muted: #a595ae; --saffron: #f0719f; --saffron-deep: #b0306a; --hi: #f6a1c0; --leaf: #5ed39a; --leaf-soft: #17321f; --danger: #ff8a7a; --danger-soft: #3a1a1d; --gold: #f2c14e; --gold-soft: #2b2416; --tint: #2d1a35; --nav: #170f1d; --glow: rgba(240, 113, 159, .22); }
+:root[data-theme="paper"] { color-scheme: light; --bg: #f5f2ec; --card: #ffffff; --field: #f1ede6; --line: #e2dccf; --fg: #1d1b18; --muted: #6d6a64; --saffron: #f28a24; --saffron-deep: #d4561a; --hi: #f6a64a; --leaf: #1f8f36; --leaf-soft: #e0f3e3; --danger: #d4322a; --danger-soft: #fbe4e1; --gold: #a8740a; --gold-soft: #fbf0d6; --tint: #fdebd6; --nav: #ffffff; --glow: rgba(242, 138, 36, .25); }
+:root[data-theme="paper"] .od, :root[data-theme="paper"] .pay, :root[data-theme="paper"] .ofilters button.hot:not([aria-pressed="true"]) { color: #c0362c; }
+:root[data-theme="paper"] .btn { background: #efe9df; color: #1d1b18; }
+:root[data-theme="paper"] .btn.primary { color: #1a0f05; }
+:root[data-theme="paper"] .btn.danger { background: var(--danger-soft); color: #b3261e; }
+:root[data-theme="paper"] input.in, :root[data-theme="paper"] select.in, :root[data-theme="paper"] textarea.in { color: #1d1b18; }
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.themes button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px; background: var(--field); border: 2px solid var(--line); border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 13px; color: var(--fg); min-height: 76px; }
+.themes button[aria-pressed="true"] { border-color: var(--saffron); }
+.themes i { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.18); }
+
+/* Home: dashboard, reports, expenses, data */
+.hbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 0 0 14px; }
+.hbar .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.hbar .seg::-webkit-scrollbar { display: none; }
+.hbar .seg button { white-space: nowrap; }
+#hTabs { flex: 1 1 320px; max-width: 460px; }
+#hTabs button { padding: 9px 10px; }
+body.home-open .hero-figure { display: none; }
+@media (max-width: 640px) { #hPeriod { display: flex; width: 100%; } #hPeriod button { flex: 1 0 auto; padding: 8px 8px; font-size: 12.5px; } }
+@media (max-width: 420px) { nav.tabs button { font-size: 11px; padding-left: 1px; padding-right: 1px; } }
+.hkpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+@media (min-width: 640px) { .hkpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hkpis > * { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hkpis small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hkpis b { font-family: var(--f-display); font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+.hkpis > .kpi { position: relative; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.hkpis > .kpi::after { content: "›"; position: absolute; right: 12px; top: 8px; color: var(--muted); font-size: 20px; line-height: 1; }
+.hkpis > .kpi:hover { border-color: var(--saffron); }
+.hkpis > .kpi:focus-visible, .rank button.r:focus-visible, .drow:focus-visible, .drill-card button:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.rank button.r { background: none; border: 0; padding: 4px 0; text-align: left; width: 100%; cursor: pointer; color: inherit; font: inherit; border-radius: 8px; }
+.rank button.r:hover .top > span:first-child { color: var(--saffron); }
+.drill { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: center; align-items: flex-end; background: rgba(0, 0, 0, .6); }
+.drill[hidden] { display: none; }
+.drill-card { width: min(760px, 100%); max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, .5); }
+@media (min-width: 860px) { .drill { align-items: center; } .drill-card { border-radius: 22px; max-height: 86vh; } }
+.drill-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.drill-head h3 { margin: 0; font-family: var(--f-display); font-size: 20px; overflow-wrap: anywhere; }
+.drill-head .btn { min-width: 44px; min-height: 44px; padding: 0; font-size: 18px; flex: none; }
+.drill-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 18px calc(24px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 18px; align-content: start; }
+.drill-body .big { font-family: var(--f-display); font-size: 34px; font-weight: 800; line-height: 1.1; }
+.dsec h4 { margin: 0 0 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.wf { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.wf.t { font-weight: 800; border-top: 1px solid var(--line); background: var(--field); padding-left: 10px; padding-right: 10px; border-radius: 8px; border-bottom: 0; margin-top: 2px; }
+.dlist { display: grid; gap: 8px; }
+.drow { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; min-height: 54px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; color: inherit; font: inherit; }
+.drow:hover { border-color: var(--saffron); }
+.drow.static { cursor: default; } .drow.static:hover { border-color: var(--line); }
+.drow .d1 { display: grid; gap: 2px; min-width: 0; } .drow .d1 b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drow small { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.drow .d2 { display: grid; gap: 2px; text-align: right; flex: none; }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .03em; padding: 1px 7px; border-radius: 99px; margin-left: 4px; background: var(--gold-soft); color: var(--gold); }
+.tag.bad { background: var(--danger-soft); color: var(--danger); }
+
+.dl { font-size: 12.5px; font-weight: 700; }
+.dl.up { color: var(--leaf); } .dl.dn { color: var(--danger); } .dl.flat { color: var(--muted); font-weight: 600; }
+.chart { width: 100%; height: auto; display: block; }
+.chart line { stroke: var(--line); stroke-width: 1; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.chart .rv { fill: var(--saffron); opacity: .92; } .chart .pf { fill: var(--leaf); } .chart .ls { fill: var(--danger); }
+.chart .hit { fill: transparent; cursor: pointer; } .chart .hit:hover, .chart .hit.on { fill: rgba(255, 255, 255, .07); }
+.tip { min-height: 22px; margin: 2px 0 0; font-size: 13.5px; }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.attn { display: grid; gap: 8px; }
+.attn button { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; min-height: 52px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; cursor: pointer; }
+.attn button:hover { border-color: var(--saffron); }
+.attn button:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.attn .n { font-family: var(--f-display); font-weight: 800; font-size: 20px; min-width: 30px; text-align: center; }
+.attn .n.hot { color: var(--danger); }
+.rank { display: grid; gap: 12px; }
+.rank .r { display: grid; gap: 5px; }
+.rank .top { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; min-width: 0; }
+.rank .top > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.rank .top > span:last-child { flex: none; }
+.rank .bar { height: 8px; border-radius: 99px; background: var(--field); overflow: hidden; }
+.rank .bar i { display: block; height: 100%; background: var(--saffron); border-radius: 99px; }
+.tblwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+table.rep { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 620px; font-variant-numeric: tabular-nums; }
+table.rep th, table.rep td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.rep th:first-child, table.rep td:first-child { text-align: left; position: sticky; left: 0; background: var(--card); }
+table.rep thead th { color: var(--muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; }
+table.rep tfoot td, table.rep tr.tot td { font-weight: 800; border-bottom: 0; background: var(--field); }
+table.rep tbody tr:last-child td { border-bottom: 0; }
+.xrow { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.xrow:last-child { border-bottom: 0; }
+.osearch { margin: 0 0 12px; }
+.upd { position: fixed; left: 12px; right: 12px; bottom: calc(var(--navh, 64px) + 12px); z-index: 40; border: 0; border-radius: 14px; padding: 14px 16px; background: var(--saffron); color: #1a0f05; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,.45); cursor: pointer; text-align: center; }
+@media (min-width: 860px) { .upd { left: auto; right: 24px; bottom: 24px; max-width: 360px; } }
+@media (max-width: 420px) { .hkpis b { font-size: 18px; } }
 </style>
 
 <header class="hero">
@@ -388,7 +488,12 @@ nav.tabs button { position: relative; }
   <button type="button" class="btn primary rb-save" id="rbSave">Save</button>
 </div>
 
+<div class="drill" id="drill" hidden role="dialog" aria-modal="true" aria-labelledby="drillTitle"><div class="drill-card"><div class="drill-head"><div style="min-width:0"><h3 id="drillTitle"></h3><p class="hint" id="drillSub" style="margin:2px 0 0"></p></div><button type="button" class="btn" id="drillX" aria-label="Close details">&times;</button></div><div class="drill-body" id="drillBody"></div></div></div>
+
+<button class="upd" id="updBar" type="button" hidden>A new version is ready. Tap to refresh</button>
+
 <nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-home" data-view="home" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</button>
   <button role="tab" id="tab-calc" data-view="calc" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15v3M8 18h2M12 18h2"/></svg>Calculator</button>
   <button role="tab" id="tab-products" data-view="products" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h10l1 4H6z"/><path d="M6 8h12l-1 12H7z"/></svg>Products</button>
   <button role="tab" id="tab-orders" data-view="orders" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3M8 12h8M8 16h5"/></svg>Orders</button>
@@ -398,6 +503,82 @@ nav.tabs button { position: relative; }
 
 <main>
   <div class="banner" id="localBanner" hidden></div>
+
+
+  <!-- HOME -->
+  <section class="view" id="view-home" hidden>
+    <div class="hbar">
+      <div class="seg seg-full" id="hTabs" role="group" aria-label="Home sections"></div>
+      <div class="seg" id="hPeriod" role="group" aria-label="Time period"></div>
+    </div>
+    <div id="h-overview">
+      <div class="hkpis num" id="hKpis"></div>
+      <p class="hint" id="hPending" hidden style="margin:-4px 0 12px"></p>
+      <div class="grid2">
+        <div class="card"><h2>Sales &amp; profit</h2><div id="hChartBox"></div></div>
+        <div class="card"><h2>Needs your attention</h2><div class="attn" id="hAttn"></div></div>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="card"><h2>Best sellers by profit</h2><div class="rank" id="hTop"></div></div>
+        <div class="card"><h2>Where sales come from</h2><div class="rank" id="hChan"></div></div>
+      </div>
+    </div>
+    <div id="h-reports" hidden>
+      <div class="card">
+        <h2>Profit &amp; loss by month <button class="btn ghost" type="button" id="hCsvPnl">Export CSV</button></h2>
+        <div class="tblwrap" id="hPnl"></div>
+        <p class="hint" style="margin:0">Revenue counts paid orders, minus refunds. Costs are each product's cost per unit when the order was logged. Fees are estimated from the Etsy and card rates in Settings. Net profit also subtracts the expenses you add on the Expenses tab.</p>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>By product · <span id="hProdPeriod" style="text-transform:none;letter-spacing:0"></span></h2>
+        <div class="tblwrap" id="hProd"></div>
+      </div>
+    </div>
+    <div id="h-expenses" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>Add an expense</h2>
+          <div class="row">
+            <label class="f"><span>Date</span><input class="in" id="x_date" type="date"></label>
+            <label class="f"><span>Amount ($)</span><input class="in num" id="x_amt" inputmode="decimal" placeholder="0.00"></label>
+          </div>
+          <label class="f"><span>Category</span><select class="in" id="x_cat"></select></label>
+          <label class="f"><span>Vendor or note</span><input class="in" id="x_note" maxlength="120" placeholder="e.g. UV ink, 6 cartridges"></label>
+          <button class="btn primary" type="button" id="x_add">Add expense</button>
+        </div>
+        <div class="card">
+          <h2>Spending <span id="xTotal" class="num"></span></h2>
+          <div class="rank" id="xCats"></div>
+          <div id="xList"></div>
+        </div>
+      </div>
+    </div>
+    <div id="h-data" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>Export for your accountant</h2>
+          <p class="hint" style="margin:0">Orders and expenses use the period you picked on the Overview and Reports tabs. Files open in Excel, Numbers and Google Sheets.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="btn" type="button" id="ex_orders">Orders (CSV)</button>
+            <button class="btn" type="button" id="ex_expenses">Expenses (CSV)</button>
+            <button class="btn" type="button" id="ex_pnl">Monthly profit &amp; loss (CSV)</button>
+            <button class="btn" type="button" id="ex_products">Products (CSV)</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Backup &amp; restore</h2>
+          <p class="hint" style="margin:0" id="bk_info"></p>
+          <p class="hint" style="margin:0">Your data already syncs to the cloud. A backup file is your own extra copy, kept wherever you like.</p>
+          <button class="btn primary" type="button" id="bk_dl">Download full backup</button>
+          <label class="f"><span>Restore from a backup file</span><input class="in" type="file" id="bk_pick" accept="application/json,.json"></label>
+          <div id="bk_review" hidden style="display:grid;gap:8px">
+            <p class="hint" style="margin:0" id="bk_sum"></p>
+            <button class="btn danger" type="button" id="bk_apply">Restore this backup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- CALCULATOR -->
   <section class="view" id="view-calc">
@@ -456,6 +637,7 @@ nav.tabs button { position: relative; }
             <label class="f"><span>Overhead / unit ($)</span><input class="in num" id="p_overhead" inputmode="decimal"></label>
           </div>
           <p class="hint">Overhead covers supplies like masking tape, primer, cleaning wipes and gloves, shared per piece. Machine wear, ink and electricity are counted separately.</p>
+          <p class="hint" id="ovHint" style="margin:0" hidden></p>
         </div>
 
         <div class="card">
@@ -577,6 +759,7 @@ nav.tabs button { position: relative; }
   <!-- ORDERS -->
   <section class="view" id="view-orders" hidden>
     <div class="kpis num" id="okpis"></div>
+    <div class="osearch"><input class="in" id="o_search" type="search" placeholder="Search orders by name, product or order number" aria-label="Search orders" autocomplete="off"></div>
     <div class="grid2">
       <div class="card">
         <h2>Log an order</h2>
@@ -615,7 +798,13 @@ nav.tabs button { position: relative; }
 
   <section class="view" id="view-settings" hidden>
     <div class="grid2">
+
       <div class="stack">
+        <div class="card">
+          <h2>Appearance</h2>
+          <div class="themes" id="themeBox" role="group" aria-label="Colour theme"></div>
+          <p class="hint" style="margin:0">Saved on this device, so your phone and your Mac can each look different.</p>
+        </div>
         <div class="card">
           <h2>Labor</h2>
           <label class="f"><span>Default labor $ / hour</span><input class="in num" id="s_laborRate" inputmode="decimal"></label>
@@ -693,7 +882,21 @@ nav.tabs button { position: relative; }
             <label class="f"><span>Processing fixed $</span><input class="in num" id="s_etsyFixed" inputmode="decimal"></label>
             <label class="f"><span>Listing fee $</span><input class="in num" id="s_etsyListing" inputmode="decimal"></label>
           </div>
-          <p class="hint">Charged on every unit sold. Etsy renews a listing (another listing fee) each time it sells.</p>
+          <div class="row"><label class="f"><span>Offsite Ads fee % (average)</span><input class="in num" id="s_etsyAds" inputmode="decimal"></label></div>
+          <p class="hint">The percentages are charged on every unit sold, and the fixed processing fee once per order. Etsy renews a listing (another listing fee) each time it sells. If you use Offsite Ads, enter the average % of your sales they cost (12 to 15% on ad orders), otherwise leave 0.</p>
+        </div>
+        <div class="card">
+          <h2>Website card fees (Stripe)</h2>
+          <div class="row">
+            <label class="f"><span>Card fee %</span><input class="in num" id="s_stripePct" inputmode="decimal"></label>
+            <label class="f"><span>Fixed fee $ per order</span><input class="in num" id="s_stripeFixed" inputmode="decimal"></label>
+          </div>
+          <p class="hint">Used on the Home tab to estimate profit on orders from your website. Stripe's standard US rate is 2.9% + $0.30.</p>
+        </div>
+        <div class="card">
+          <h2>Failed prints &amp; waste</h2>
+          <label class="f"><span>Allowance % of blank, ink and machine cost</span><input class="in num" id="s_waste" inputmode="decimal"></label>
+          <p class="hint">Misprints, test runs and damaged blanks cost real money. Add 3 to 8 percent to cover them in every product's cost. Leave 0 to turn it off.</p>
         </div>
         <div class="card">
           <h2>Invoice</h2>
@@ -790,6 +993,7 @@ const DEFAULT_SETTINGS = {
   biz: "PrAjo Custom Studio", tag: "Custom Gifts & Personalized Moments", contact: "",
   taxName: "Sales tax", taxPct: 8.75,
   location: "Sacramento, California, USA", currency: "USD",
+  stripePct: 2.9, stripeFixed: 0.3, etsyAds: 0, waste: 0,
   tNew: 1, tProd: 3, tReady: 1, tShip: 7, tLocal: 2,      // order stage targets, in days
 };
 
@@ -821,7 +1025,8 @@ function calc(p, s = state.settings) {
   const laserHr = num(s.laserRate) + num(s.laserWatts) / 1000 * num(s.kwh);
   const uvMachine = uv ? num(p.uvMinutes) / 60 * uvHr : 0;
   const laserMachine = laser ? num(p.laserMinutes) / 60 * laserHr : 0;
-  const cost = blank + num(p.packaging) + num(p.overhead) + labor + ink + uvMachine + laserMachine;
+  const waste = (blank + ink + uvMachine + laserMachine) * num(s.waste) / 100;   // failed prints: a share of what is lost when one goes wrong
+  const cost = blank + num(p.packaging) + num(p.overhead) + labor + ink + uvMachine + laserMachine + waste;
   const pct = num(p.pct) / 100;
   let base;
   if (p.mode === "margin") base = pct < 1 ? cost / (1 - pct) : 0;
@@ -837,11 +1042,11 @@ function calc(p, s = state.settings) {
   const margin = sell > 0 ? profit / sell : 0;
   const markup = cost > 0 ? profit / cost : 0;
   const status = cost <= 0 ? "empty" : sell <= 0 ? "loss" : profit < -0.005 ? "loss" : margin * 100 < num(s.thin) ? "thin" : "ok";
-  return { blank, rate, labor, uv, laser, inkPerMl, inkFromPrinter, ink, uvHr, laserHr, uvMachine, laserMachine, cost, base, manual, list, sell, fee, baseFee, baseProfit, feeOf, profit, margin, markup, status };
+  return { blank, rate, labor, uv, laser, inkPerMl, inkFromPrinter, ink, uvHr, laserHr, uvMachine, laserMachine, waste, cost, base, manual, list, sell, fee, baseFee, baseProfit, feeOf, profit, margin, markup, status };
 }
 const charm = (x) => Math.max(0.99, Math.round(x + 0.01) - 0.01);
 // Etsy charges per unit sold: percentage fees, the payment fixed fee, and the listing fee (renewed on each sale).
-const etsyFee = (price, s = state.settings) => price * (num(s.etsyTx) + num(s.etsyPay)) / 100 + num(s.etsyFixed) + num(s.etsyListing);
+const etsyFee = (price, s = state.settings) => price * (num(s.etsyTx) + num(s.etsyPay) + num(s.etsyAds)) / 100 + num(s.etsyFixed) + num(s.etsyListing);
 const statusPill = (st) => st === "empty" ? "" : st === "loss" ? '<span class="status loss">Loss</span>' : st === "thin" ? '<span class="status thin">Thin</span>' : '<span class="status ok">Profit OK</span>';
 
 function blankProduct() {
@@ -858,6 +1063,7 @@ function persistLocal() {
   local.write("settings", state.settings);
   local.write("products", [...state.products.entries()]);
   local.write("orders", state.orders);
+  local.write("expenses", home.expenses);
 }
 
 async function saveProduct(id, p) {
@@ -899,11 +1105,13 @@ let toastTimer;
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2200); }
 
 /* ---------- tabs ---------- */
-const VIEWS = ["calc", "products", "orders", "messages", "settings"];
+const VIEWS = ["home", "calc", "products", "orders", "messages", "settings"];
 function show(view) {
   VIEWS.forEach((v) => { $("view-" + v).hidden = v !== view; $("tab-" + v).setAttribute("aria-selected", v === view); });
   document.body.classList.toggle("calc-open", view === "calc");
+  document.body.classList.toggle("home-open", view === "home");
   try { localStorage.setItem("prajo:tab", view); } catch {}
+  if (view === "home") renderHome();
   if (view === "products") renderProducts();
   if (view === "orders") renderOrders();
   if (view === "settings") fillSettings();
@@ -1170,7 +1378,7 @@ $("pSelect").addEventListener("change", (e) => loadDraft(e.target.value));
 
 /* ---------- versions: one side / both sides, packs of 1, 2, 4. cost = (blank + ink + packaging + machine) × units + overhead + labor + extra ---------- */
 function variantCalc(d, v, r = calc(d)) {
-  const scal = r.blank + num(d.packaging) + r.ink + r.uvMachine + r.laserMachine, flat = num(d.overhead) + r.labor;
+  const scal = r.blank + num(d.packaging) + r.ink + r.uvMachine + r.laserMachine + r.waste, flat = num(d.overhead) + r.labor;
   const cost = scal * Math.max(1, num(v.qty, 1)) + flat + num(v.extra), pct = num(d.pct) / 100;
   const base = d.mode === "margin" ? (pct < 1 ? cost / (1 - pct) : 0) : cost * (1 + pct), manual = num(v.price) > 0;
   const sell = manual ? num(v.price) : base * (1 - num(d.discount) / 100), fee = d.etsy && sell > 0 ? etsyFee(sell) : 0;
@@ -1225,12 +1433,14 @@ function renderCalc() {
   $("pctHint").innerHTML = d.mode === "margin"
     ? `Price = cost ÷ (1 − margin). ${num(d.pct)}% margin is the same as <b>${(r.base > 0 && r.cost > 0 ? (r.base / r.cost - 1) * 100 : 0).toFixed(0)}% markup</b>.`
     : `Price = cost × (1 + markup). ${num(d.pct)}% markup is the same as <b>${(r.base > 0 ? (1 - r.cost / r.base) * 100 : 0).toFixed(0)}% margin</b>.`;
+  if (d.mode === "margin" && d.etsy && r.sell > 0) $("pctHint").innerHTML += ` This is before Etsy fees. After them the margin is <b>${(r.margin * 100).toFixed(1)}%</b>.`;
 
   $("breakdown").innerHTML = [
     ["Blank", r.blank],
     r.uv && [r.inkFromPrinter ? "UV ink (from printer)" : `UV ink (${num(d.inkMl)} ml)`, r.ink],
     r.uv && [`UV printer (${num(d.uvMinutes)} min)`, r.uvMachine],
     r.laser && [`Laser (${num(d.laserMinutes)} min)`, r.laserMachine],
+    r.waste > 0 && [`Failed-print allowance (${num(state.settings.waste)}%)`, r.waste],
     ["Packaging", num(d.packaging)], ["Overhead", num(d.overhead)],
     [`Labor (${num(d.minutes)} min)`, r.labor], ["Total cost", r.cost],
   ].filter(Boolean).map(([k, v]) => `<div><span>${k}</span><span>${money(v)}</span></div>`).join("");
@@ -1246,7 +1456,7 @@ function renderCalc() {
   $("pcProfit").classList.toggle("bad", r.profit < 0);
   $("pcProfitLbl").textContent = etsyOn ? "Profit after Etsy" : "Profit / unit";
   $("priceCard").className = "tier " + (r.status === "loss" ? "loss" : "hero-tier");
-  const modeTxt = `${num(d.pct)}% ${d.mode === "margin" ? "margin" : "markup"}`;
+  const modeTxt = `${num(d.pct)}% ${d.mode === "margin" ? "margin" + (etsyOn ? " before fees" : "") : "markup"}`;
   $("pcLabel").textContent = r.manual ? "Your price" : disc > 0 ? `Selling price · ${disc}% off` : `Selling price · ${modeTxt}`;
   $("pcFees").innerHTML = etsyOn
     ? `Etsy fees <b>${money(r.fee)}</b> (incl. ${money(num(s.etsyListing))} listing) · cost ${money(r.cost)}`
@@ -1254,7 +1464,11 @@ function renderCalc() {
   $("pcStatus").innerHTML = statusPill(r.status);
   const calcSell = r.base * (1 - num(d.discount) / 100), ch = charm(r.sell);
   $("pcActions").innerHTML =
-    (r.sell > 0 && Math.abs(ch - r.sell) > 0.004 ? `<button class="btn ghost" type="button" data-act="charm">Round to ${money(ch)}</button>` : "") +
+    (() => {
+      if (!(r.sell > 0)) return "";
+      const dn = Math.max(0.99, Math.floor(r.sell + 0.01) - 0.01), up = charmUp(r.sell), eff = (p) => { const x = (p - r.sell) * (1 - e.pct); return (x >= 0 ? "+" : "-") + money(Math.abs(x)); };
+      return (dn < r.sell - 0.004 ? `<button class="btn ghost" type="button" data-act="charm">Round down to ${money(dn)} (profit ${eff(dn)})</button>` : "") + (up > r.sell + 0.004 ? `<button class="btn ghost" type="button" data-act="charmup">Round up to ${money(up)} (profit ${eff(up)})</button>` : "");
+    })() +
     (r.manual ? `<button class="btn ghost" type="button" data-act="calc">Back to calculated ${money(calcSell)}</button>` : "");
   $("pcCalc").innerHTML = r.manual
     ? `Calculated price: ${money(calcSell)} (${modeTxt}${num(d.discount) ? `, ${num(d.discount)}% off` : ""})`
@@ -1268,12 +1482,12 @@ function renderCalc() {
 
   const rows = (s.tiers || []).map((t) => {
     const price = r.list * (1 - num(t.pct) / 100);
-    const fee = etsyFee(price);
+    const fee = d.etsy ? price * (num(s.etsyTx) + num(s.etsyPay) + num(s.etsyAds)) / 100 + num(s.etsyFixed) / Math.max(1, num(t.qty)) + num(s.etsyListing) : 0;
     const net = price - fee;
     const prof = net - r.cost;
     return `<tr><td>${num(t.qty)}+</td><td>${num(t.pct)}%</td><td>${money(price)}</td><td>${money(fee)}</td><td>${money(net)}</td><td class="${prof < 0 ? "bad" : "good"}">${money(prof)}</td></tr>`;
   }).join("");
-  $("bulkTbl").innerHTML = `<thead><tr><th>Qty</th><th>Disc.</th><th>Price</th><th>Etsy fee</th><th>Net</th><th>Profit</th></tr></thead><tbody>${rows}</tbody>`;
+  $("bulkTbl").innerHTML = `<thead><tr><th>Qty</th><th>Disc.</th><th>Price</th><th>Etsy fee / unit</th><th>Net</th><th>Profit</th></tr></thead><tbody>${rows}</tbody>`;
   $("etsyHint").textContent = `Based on ${r.manual ? "your" : "the base"} price. Etsy fee = ${num(s.etsyTx)}% transaction + ${num(s.etsyPay)}% processing + ${money(num(s.etsyFixed))} + ${money(num(s.etsyListing))} listing. Profit is per unit after fees.`;
 
   $("deleteBtn").hidden = !state.currentId;
@@ -1289,6 +1503,7 @@ function renderCalc() {
   renderFree(d, r);
   renderMarket();
   updateVarNotes();
+  renderOverheadHint();
 }
 
 /* laser settings */
@@ -1403,7 +1618,7 @@ function timing(o) {
   return { st, days, target: t, overdue: st !== "completed" && t > 0 && days > t };
 }
 const fmtDays = (d) => d < 1 ? `${Math.max(1, Math.round(d * 24))}h` : `${Math.floor(d)}d`;
-let orderFilter = "all";
+let orderFilter = "all", orderLimit = 30;
 async function setStage(ids, st) {
   const at = Date.now();
   await Promise.all(ids.map((id) => {
@@ -1520,12 +1735,14 @@ function renderOrders() {
   $("okpis").innerHTML = `<div><small>Orders</small><b>${groups.length}</b></div><div><small>Overdue</small><b class="${lateN ? "bad" : "good"}">${lateN}</b></div><div><small>Revenue</small><b>${money(rev)}</b></div><div><small>Profit</small><b class="${prof < 0 ? "bad" : "good"}">${money(prof)}</b></div>`;
   const live = groups.map((g) => ({ ...g, t: timing(g.items[0]) }));
   const count = (f) => live.filter((g) => f === "overdue" ? g.t.overdue : g.t.st === f).length;
-  const shown = live.filter((g) => orderFilter === "all" || (orderFilter === "overdue" ? g.t.overdue : g.t.st === orderFilter))
+  const oq = ($("o_search").value || "").trim().toLowerCase();
+  const hay = (g) => g.items.map((x) => [x.product, x.buyer, x.orderNo, x.invoice, x.date, x.email, x.name].join(" ")).join(" ").toLowerCase();
+  const shown = live.filter((g) => orderFilter === "all" || (orderFilter === "overdue" ? g.t.overdue : g.t.st === orderFilter)).filter((g) => !oq || hay(g).includes(oq))
     .sort((a, b) => (b.t.overdue - a.t.overdue) || ((a.t.st === "completed") - (b.t.st === "completed")));
   const chips = `<div class="ofilters" role="group" aria-label="Filter orders">${[["all", "All", live.length], ["overdue", "⚠ Overdue", count("overdue")], ...["new", "production", "ready", "shipped", "completed"].map((x) => [x, stageLabel(x, {}), count(x)])]
     .map(([v, l, n]) => `<button type="button" data-of="${v}" aria-pressed="${orderFilter === v}"${v === "overdue" && n ? ' class="hot"' : ""}>${l} <span>${n}</span></button>`).join("")}</div>`;
   const line = (o) => `<div class="hint num" style="margin:0">${o.qty} × ${money(o.unitPrice)} · cost ${money(o.unitCost)} each · profit <b class="${o.unitPrice - o.unitCost < 0 ? "bad" : "good"}">${money((o.unitPrice - o.unitCost) * o.qty)}</b></div>`;
-  $("olist").innerHTML = !groups.length ? "" : chips + (shown.length ? "" : `<div class="empty"><b>Nothing here</b>No orders in this stage right now.</div>`) + shown.map(({ key, items, t }) => {
+  $("olist").innerHTML = !groups.length ? "" : chips + (shown.length ? "" : `<div class="empty"><b>Nothing here</b>${oq ? "No orders match your search." : "No orders in this stage right now."}</div>`) + shown.slice(0, orderLimitFor(shown)).map(({ key, items, t }) => {
     const o = items[0], ids = items.map((x) => x.id).join(","), multi = items.length > 1;
     const total = items.reduce((t, x) => t + x.unitPrice * x.qty, 0);
     return `
@@ -1561,6 +1778,7 @@ function renderOrders() {
       </div>
     </div>`;
   }).join("") || `<div class="empty"><b>No orders yet</b>Log a sale on the left, or create an invoice and log it from there.</div>`;
+  if (shown.length > orderLimitFor(shown)) $("olist").insertAdjacentHTML("beforeend", `<button class="btn" type="button" data-more="1">Show more (${shown.length - orderLimitFor(shown)} more)</button>`);
   jumpToWantedOrder();
 }
 function jumpToWantedOrder() {
@@ -1576,7 +1794,8 @@ $("olist").addEventListener("change", (e) => {
   if (d.pay) Promise.all(d.pay.split(",").map((id) => patchOrder(id, { payment: e.target.value }))).catch(() => toast("Could not update"));
 });
 $("olist").addEventListener("click", (e) => {
-  const f = e.target.closest("[data-of]"); if (f) { orderFilter = f.dataset.of; renderOrders(); return; }
+  const f = e.target.closest("[data-of]"); if (f) { orderFilter = f.dataset.of; orderLimit = 30; renderOrders(); return; }
+  if (e.target.closest("[data-more]")) { orderLimit += 30; renderOrders(); return; }
   const nx = e.target.closest("[data-next]");
   if (nx) { setStage(nx.dataset.next.split(","), nx.dataset.to).then(() => toast(`Moved to ${nx.textContent.replace(" →", "")}`)).catch(() => toast("Could not update")); return; }
   const id = e.target.dataset.del; if (!id) return;
@@ -1586,6 +1805,7 @@ $("olist").addEventListener("click", (e) => {
 
 /* ---------- settings ---------- */
 const S_FIELDS = { s_location: "location", s_currency: "currency", s_inkPrice: "inkPrice", s_inkSize: "inkSize", s_inkShip: "inkShip", s_inkQty: "inkQty", s_inkTax: "inkTax", s_uvRate: "uvRate", s_uvWatts: "uvWatts", s_laserRate: "laserRate", s_laserWatts: "laserWatts", s_kwh: "kwh", s_laborRate: "laborRate", s_markup: "markup", s_thin: "thin", s_etsyTx: "etsyTx", s_etsyPay: "etsyPay", s_etsyFixed: "etsyFixed", s_etsyListing: "etsyListing", s_biz: "biz", s_tag: "tag", s_contact: "contact", s_taxName: "taxName", s_taxPct: "taxPct", s_tNew: "tNew", s_tProd: "tProd", s_tReady: "tReady", s_tShip: "tShip", s_tLocal: "tLocal" };
+Object.assign(S_FIELDS, { s_stripePct: "stripePct", s_stripeFixed: "stripeFixed", s_etsyAds: "etsyAds", s_waste: "waste" });
 function fillSettings() {
   const s = state.settings;
   Object.entries(S_FIELDS).forEach(([id, k]) => { if (document.activeElement !== $(id)) $(id).value = s[k] ?? ""; });
@@ -1762,7 +1982,7 @@ async function saveFile(blob, filename, type) {
 
 /* ---------- editable price card: price, profit and margin drive each other ---------- */
 function etsyParts(d, s = state.settings) {
-  return d.etsy ? { pct: (num(s.etsyTx) + num(s.etsyPay)) / 100, fixed: num(s.etsyFixed) + num(s.etsyListing) } : { pct: 0, fixed: 0 };
+  return d.etsy ? { pct: (num(s.etsyTx) + num(s.etsyPay) + num(s.etsyAds)) / 100, fixed: num(s.etsyFixed) + num(s.etsyListing) } : { pct: 0, fixed: 0 };
 }
 function setPrice(price) {
   const v = Math.round(price * 100) / 100;
@@ -1796,7 +2016,9 @@ $("priceCard").addEventListener("click", (e) => {
     if (b.dataset.step === "price") setPrice(Math.max(0.01, r.sell + dir));
     if (b.dataset.step === "profit") setPrice(priceForProfit(Math.round(r.profit) + dir));
     if (b.dataset.step === "margin") setPrice(priceForMargin(Math.round(r.margin * 100) + dir));
-  } else if (b.dataset.act === "charm") setPrice(charm(r.sell));
+  } else if (b.dataset.act === "charm") setPrice(Math.max(0.99, Math.floor(r.sell + 0.01) - 0.01));
+  else if (b.dataset.act === "charmup") setPrice(charmUp(r.sell));
+  else if (false) {}
   else if (b.dataset.act === "calc") { state.draft.finalPrice = ""; markDirty(); renderCalc(); }
 });
 
@@ -1951,6 +2173,590 @@ document.addEventListener("focusin", (e) => {
   if (e.target.matches("input.num")) setTimeout(() => { try { e.target.select(); } catch {} }, 0);
 });
 
+/* ---------- Home: dashboard, reports, expenses and data ---------- */
+const HOME_PERIODS = [["7d", "7 days"], ["30d", "30 days"], ["90d", "90 days"], ["ytd", "This year"], ["all", "All time"]];
+const HOME_TABS = [["overview", "Overview"], ["reports", "Reports"], ["expenses", "Expenses"], ["data", "Data"]];
+const EXP_CATS = ["Blanks & supplies", "Ink & consumables", "Shipping & postage", "Software & subscriptions", "Marketing & fees", "Equipment & tools", "Other"];
+const DAYMS = 86400000;
+/* how many orders the Orders tab should draw: the page size, or more when a linked order sits further down the list */
+function orderLimitFor(shown) {
+  if (!wantOrder) return orderLimit;
+  const i = shown.findIndex((g) => String(g.items[0].orderNo || "") === wantOrder || g.key === wantOrder || String(g.key).endsWith(wantOrder));
+  return i >= 0 ? Math.max(orderLimit, i + 1) : orderLimit;
+}
+const home = { tab: "overview", period: "30d", expenses: [], buckets: [], restore: null };
+try {
+  const t = localStorage.getItem("prajo:hometab"); if (HOME_TABS.some((x) => x[0] === t)) home.tab = t;
+  const p = localStorage.getItem("prajo:homeperiod"); if (HOME_PERIODS.some((x) => x[0] === p)) home.period = p;
+} catch {}
+const ymd = (d) => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return ymd(d); };
+const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / DAYMS);
+const pct1 = (x) => (x * 100).toFixed(1) + "%";
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const monLabel = (k) => MON[+k.slice(5, 7) - 1] + " " + k.slice(2, 4);
+const shortDay = (d) => MON[+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10));
+
+function homeRange(p = home.period) {
+  const to = today();
+  if (p === "all") return { from: "0000-01-01", to, prevFrom: null, prevTo: null, days: null };
+  if (p === "ytd") {
+    const from = to.slice(0, 4) + "-01-01", y = +to.slice(0, 4) - 1, d = daysBetween(from, to) + 1;
+    return { from, to, prevFrom: y + "-01-01", prevTo: addDays(y + "-01-01", d - 1), days: d };
+  }
+  const n = parseInt(p, 10), from = addDays(to, -(n - 1));
+  return { from, to, prevFrom: addDays(from, -n), prevTo: addDays(from, -1), days: n };
+}
+
+/* one website checkout is saved as one row per item; count it as one order (same rule as the Orders tab) */
+function orderGroups() {
+  const groups = [], idx = new Map();
+  for (const o of state.orders) {
+    const key = o.source === "store" ? String(o.id).replace(/-\d+$/, "") : o.id;
+    let g = idx.get(key);
+    if (!g) { g = { key, items: [] }; idx.set(key, g); groups.push(g); }
+    g.items.push(o);
+  }
+  return groups;
+}
+const channelOf = (o) => o.source === "store" ? "Website" : /etsy/i.test(o.buyer || "") || /etsy/i.test(o.method || "") ? "Etsy" : "Direct";
+/* Estimated payment fees: Etsy orders pay Etsy's rates; website orders pay Stripe's rate on what the customer paid; direct sales pay none.
+   Refunds do not give the fees back (the safe assumption). The rates come from Settings. */
+function feesOf(g, rev) {
+  const S = state.settings, o = g.items[0], ch = channelOf(o);
+  if (ch === "Etsy") return rev * (num(S.etsyTx) + num(S.etsyPay) + num(S.etsyAds)) / 100 + num(S.etsyFixed) + num(S.etsyListing) * g.items.length;
+  if (ch === "Website") { const paid = num(o.orderTotal) > 0 ? num(o.orderTotal) : rev; return paid * num(S.stripePct) / 100 + num(S.stripeFixed); }
+  return 0;
+}
+/* Unpaid orders are not counted yet. Refunds reduce revenue; the cost of a refunded item stays, because it was already made. */
+function gStats(g) {
+  const o = g.items[0], pay = paymentOf(o);
+  const gross = g.items.reduce((t, x) => t + num(x.unitPrice) * num(x.qty), 0);
+  const cost = g.items.reduce((t, x) => t + num(x.unitCost) * num(x.qty), 0);
+  const units = g.items.reduce((t, x) => t + num(x.qty), 0);
+  const base = { o, date: o.date || "", gross, units };
+  if (pay === "Unpaid") return { ...base, rev: 0, cost: 0, fees: 0, profit: 0, pending: gross, counted: false, noCost: false };
+  const refunded = pay === "Refunded" ? gross : Math.min(gross, num(o.refundedAmount));
+  const rev = gross - refunded;
+  const fees = gross > 0 ? feesOf(g, rev) : 0;
+  return { ...base, rev, cost, fees, profit: rev - cost - fees, pending: 0, counted: true, refunded, noCost: cost <= 0 && gross > 0 };
+}
+function aggregate(from, to) {
+  const A = { orders: 0, rev: 0, cost: 0, fees: 0, noCost: 0, profit: 0, units: 0, exp: 0, pending: 0, byProd: new Map(), byChan: new Map() };
+  for (const g of orderGroups()) {
+    const s = gStats(g);
+    if (!s.date || s.date < from || s.date > to) continue;
+    A.pending += s.pending;
+    if (!s.counted) continue;
+    A.rev += s.rev; A.cost += s.cost; A.fees += s.fees; A.profit += s.profit; A.units += s.units; if (s.noCost) A.noCost++;
+    if (s.rev > 0) A.orders++;
+    const k = s.gross > 0 ? s.rev / s.gross : 0;
+    for (const x of g.items) {
+      const name = x.product || "Item", r = num(x.unitPrice) * num(x.qty) * k, c = num(x.unitCost) * num(x.qty);
+      const p = A.byProd.get(name) || { name, units: 0, rev: 0, profit: 0 };
+      p.units += num(x.qty); p.rev += r; p.profit += r - c - s.fees * (s.rev > 0 ? r / s.rev : 0); A.byProd.set(name, p);
+    }
+    const ch = channelOf(s.o), c = A.byChan.get(ch) || { name: ch, orders: 0, rev: 0, profit: 0 };
+    c.orders++; c.rev += s.rev; c.profit += s.profit; A.byChan.set(ch, c);
+  }
+  for (const e of home.expenses) if (e.date >= from && e.date <= to) A.exp += num(e.amount);
+  A.net = A.profit - A.exp;
+  return A;
+}
+
+/* sales over time: days for a month or less, weeks up to ~4 months, months beyond */
+function weekStart(d) { const x = new Date(d + "T12:00:00"), k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return ymd(x); }
+function buildSeries(r) {
+  const rows = orderGroups().map(gStats).filter((s) => s.counted && s.date && s.date >= r.from && s.date <= r.to);
+  let from = r.from;
+  if (r.days == null) from = rows.reduce((m, s) => (s.date < m ? s.date : m), r.to);
+  const span = daysBetween(from, r.to) + 1, unit = span <= 31 ? "day" : span <= 140 ? "week" : "month";
+  const keyOf = (d) => unit === "day" ? d : unit === "week" ? weekStart(d) : d.slice(0, 7);
+  const buckets = [], at = new Map();
+  const push = (k) => { const b = { k, rev: 0, profit: 0, orders: 0, label: unit === "month" ? monLabel(k) : shortDay(k) }; buckets.push(b); at.set(k, b); };
+  if (unit === "day") for (let d = from; d <= r.to; d = addDays(d, 1)) push(d);
+  else if (unit === "week") for (let d = weekStart(from); d <= r.to; d = addDays(d, 7)) push(d);
+  else { let y = +from.slice(0, 4), m = +from.slice(5, 7); const ey = +r.to.slice(0, 4), em = +r.to.slice(5, 7); while (y < ey || (y === ey && m <= em)) { push(y + "-" + String(m).padStart(2, "0")); if (++m > 12) { m = 1; y++; } } }
+  for (const s of rows) { const b = at.get(keyOf(s.date)); if (!b) continue; b.rev += s.rev; b.profit += s.profit; if (s.rev > 0) b.orders++; }
+  return { buckets, unit };
+}
+function niceMax(v) { if (v <= 0) return 10; const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+function chartSvg(buckets, unit) {
+  const W = 640, H = 200, L = 6, R = 6, T = 12, B = 24, n = buckets.length;
+  const max = niceMax(Math.max(...buckets.map((b) => b.rev), 0)), bw = (W - L - R) / n, bar = Math.max(2, Math.min(34, bw * 0.72));
+  const y = (v) => T + (H - T - B) * (1 - Math.max(0, v) / max);
+  let out = "";
+  for (let i = 0; i <= 3; i++) { const v = (max * i) / 3, yy = y(v); out += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}"/><text x="${L + 2}" y="${yy - 3}">${i ? "$" + Math.round(v).toLocaleString() : ""}</text>`; }
+  const every = Math.max(1, Math.ceil(n / 7));
+  buckets.forEach((b, i) => {
+    const cx = L + bw * i + bw / 2, x = cx - bar / 2;
+    if (b.rev > 0) out += `<rect class="rv" x="${x.toFixed(1)}" y="${y(b.rev).toFixed(1)}" width="${bar.toFixed(1)}" height="${(H - B - y(b.rev)).toFixed(1)}" rx="3"/>`;
+    if (b.profit > 0) out += `<rect class="pf" x="${(cx - bar * 0.28).toFixed(1)}" y="${y(b.profit).toFixed(1)}" width="${(bar * 0.56).toFixed(1)}" height="${(H - B - y(b.profit)).toFixed(1)}" rx="2"/>`;
+    else if (b.profit < 0) out += `<rect class="ls" x="${(cx - bar * 0.28).toFixed(1)}" y="${H - B - 3}" width="${(bar * 0.56).toFixed(1)}" height="3" rx="1.5"/>`;
+    if (i % every === 0 || i === n - 1) out += `<text class="xl" x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(b.label)}</text>`;
+    out += `<rect class="hit" data-i="${i}" x="${(L + bw * i).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H - B}"/>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(unit === "day" ? "Daily" : unit === "week" ? "Weekly" : "Monthly")} revenue and profit chart. Tap a bar for the numbers.">${out}</svg>`;
+}
+
+function deltaHtml(cur, prev, inverse) {
+  if (prev == null) return `<span class="dl flat">&nbsp;</span>`;
+  if (Math.abs(prev) < 0.005) return `<span class="dl flat">${Math.abs(cur) < 0.005 ? "no change" : "new this period"}</span>`;
+  const p = (cur - prev) / Math.abs(prev), up = p >= 0, good = inverse ? !up : up;
+  if (Math.abs(p) < 0.0005) return `<span class="dl flat">no change</span>`;
+  return `<span class="dl ${good ? "up" : "dn"}">${up ? "▲" : "▼"} ${Math.abs(p * 100).toFixed(p > 9.99 || p < -9.99 ? 0 : 1)}%</span>`;
+}
+
+function attention() {
+  const live = orderGroups().map((g) => ({ g, t: timing(g.items[0]) }));
+  const overdue = live.filter((x) => x.t.overdue).length;
+  const waiting = live.filter((x) => { const o = x.g.items[0]; return o.source === "store" && o.payVia && paymentOf(o) === "Unpaid"; }).length;
+  const fresh = live.filter((x) => x.t.st === "new" && !x.t.overdue).length;
+  const unread = (msgs.threads || []).filter((t) => t.owner_unread).length;
+  const noCost = orderGroups().map(gStats).filter((x) => x.noCost).length;
+  let loss = 0, thin = 0; state.products.forEach((p) => { const st = calc(p).status; if (st === "loss") loss++; else if (st === "thin") thin++; });
+  return [
+    { n: overdue, hot: 1, icon: "⚠️", text: `Overdue order${overdue === 1 ? "" : "s"}`, sub: "Past the target time for their stage", go: () => { orderFilter = "overdue"; show("orders"); } },
+    { n: waiting, hot: 1, icon: "⏳", text: `Waiting for a bank transfer`, sub: "Mark paid when the money arrives", go: () => { orderFilter = "all"; show("orders"); } },
+    { n: fresh, icon: "🆕", text: `New order${fresh === 1 ? "" : "s"} to start`, sub: "Move them into production", go: () => { orderFilter = "new"; show("orders"); } },
+    { n: unread, icon: "💬", text: `Unread customer message${unread === 1 ? "" : "s"}`, sub: "Reply from the Messages tab", go: () => show("messages") },
+    { n: noCost, icon: "❓", text: `Order${noCost === 1 ? "" : "s"} with no cost recorded`, sub: "Their profit looks higher than it is. Link the shop item to a product so cost is counted", go: () => { orderFilter = "all"; show("orders"); } },
+    { n: loss, hot: 1, icon: "📉", text: `Product${loss === 1 ? "" : "s"} selling at a loss`, sub: "Check the price in Products", go: () => show("products") },
+    { n: thin, icon: "🪙", text: `Product${thin === 1 ? "" : "s"} with a thin margin`, sub: `Below your ${num(state.settings.thin)}% healthy margin`, go: () => show("products") },
+  ].filter((x) => x.n > 0);
+}
+let homeActs = [];
+
+const rankHtml = (rows, key, fmt, dd) => {
+  const max = Math.max(...rows.map((r) => Math.max(r[key], 0)), 0.01);
+  return rows.map((r) => {
+    const inner = `<div class="top"><span title="${esc(r.name)}">${esc(r.name)}</span><span class="num">${fmt(r)}</span></div><div class="bar"><i style="width:${Math.max(2, (Math.max(r[key], 0) / max) * 100).toFixed(1)}%"></i></div>`;
+    return dd ? `<button type="button" class="r" data-dd="${dd}" data-dv="${esc(r.name)}">${inner}</button>` : `<div class="r">${inner}</div>`;
+  }).join("");
+};
+
+function renderHome() {
+  if (!$("view-home") || !state) return;
+  $("hTabs").innerHTML = HOME_TABS.map(([k, l]) => `<button type="button" data-ht="${k}" aria-pressed="${home.tab === k}">${l}</button>`).join("");
+  $("hPeriod").innerHTML = HOME_PERIODS.map(([k, l]) => `<button type="button" data-hp="${k}" aria-pressed="${home.period === k}">${l}</button>`).join("");
+  $("hPeriod").hidden = home.tab === "data";
+  for (const [k] of HOME_TABS) $("h-" + k).hidden = home.tab !== k;
+  const r = homeRange(), A = aggregate(r.from, r.to), P = r.prevFrom ? aggregate(r.prevFrom, r.prevTo) : null;
+  if (home.tab === "overview") {
+    const k = (key, label, val, cls, d) => `<button type="button" class="kpi" data-kpi="${key}" aria-label="${label}: ${String(val).replace(/<[^>]*>/g, "")}. Show details"><small>${label}</small><b class="num ${cls || ""}">${val}</b>${d}</button>`;
+    const marginNow = A.rev > 0 ? A.profit / A.rev : 0, marginPrev = P && P.rev > 0 ? P.profit / P.rev : null;
+    $("hKpis").innerHTML =
+      k("rev", "Revenue", money(A.rev), "", deltaHtml(A.rev, P && P.rev)) +
+      k("profit", "Profit", money(A.profit), A.profit < 0 ? "bad" : "", deltaHtml(A.profit, P && P.profit)) +
+      k("exp", "Expenses", money(A.exp), "", deltaHtml(A.exp, P && P.exp, true)) +
+      k("net", "Net profit", money(A.net), A.net < 0 ? "bad" : "good", deltaHtml(A.net, P && P.net)) +
+      k("orders", "Orders", A.orders, "", deltaHtml(A.orders, P && P.orders)) +
+      k("avg", "Average order", money(A.orders ? A.rev / A.orders : 0), "", deltaHtml(A.orders ? A.rev / A.orders : 0, P && (P.orders ? P.rev / P.orders : 0))) +
+      k("items", "Items sold", A.units, "", deltaHtml(A.units, P && P.units)) +
+      k("margin", "Profit margin", A.rev > 0 ? pct1(marginNow) : "–", A.rev > 0 && marginNow * 100 < num(state.settings.thin) ? "bad" : "", deltaHtml(marginNow, marginPrev));
+    const notes = [];
+    if (A.fees > 0) notes.push(`Profit is after about ${money(A.fees)} of Etsy and card fees (estimated from your rates in Settings).`);
+    if (A.noCost > 0) notes.push(`${A.noCost} order${A.noCost === 1 ? " has" : "s have"} no cost recorded, so ${A.noCost === 1 ? "its" : "their"} profit is overstated.`);
+    if (A.pending > 0) notes.push(`${money(A.pending)} is waiting for payment and is not counted yet.`);
+    $("hPending").hidden = !notes.length;
+    $("hPending").innerHTML = notes.map(esc).join("<br>");
+    const S = buildSeries(r); home.buckets = S.buckets; home.unit = S.unit;
+    const has = S.buckets.some((b) => b.rev > 0 || b.profit !== 0);
+    $("hChartBox").innerHTML = has
+      ? `<div class="legend"><span><i style="background:var(--saffron)"></i>Revenue</span><span><i style="background:var(--leaf)"></i>Profit</span></div>${chartSvg(S.buckets, S.unit)}<p class="tip" id="hTip" aria-live="polite">Tap a bar to see that ${S.unit}.</p>`
+      : `<div class="empty"><b>No sales in this period</b>Orders you log or that come from your store show up here.</div>`;
+    homeActs = attention();
+    $("hAttn").innerHTML = homeActs.length
+      ? homeActs.map((a, i) => `<button type="button" data-ha="${i}"><span class="n${a.hot ? " hot" : ""} num">${a.n}</span><span style="flex:1;min-width:0"><b>${a.text}</b><span class="hint" style="display:block;margin:0">${a.sub}</span></span><span aria-hidden="true">›</span></button>`).join("")
+      : `<div class="empty"><b>All clear 🎉</b>Nothing needs you right now.</div>`;
+    const prods = [...A.byProd.values()].sort((a, b) => b.profit - a.profit).slice(0, 5);
+    $("hTop").innerHTML = prods.length ? rankHtml(prods, "profit", (p) => `${money(p.profit)} <span class="hint" style="margin:0">· ${p.units} sold</span>`, "product") : `<div class="empty"><b>No sales yet</b>Your best sellers appear here.</div>`;
+    const chans = [...A.byChan.values()].sort((a, b) => b.rev - a.rev);
+    $("hChan").innerHTML = chans.length ? rankHtml(chans, "rev", (c) => `${money(c.rev)} <span class="hint" style="margin:0">· ${A.rev > 0 ? Math.round((c.rev / A.rev) * 100) : 0}%</span>`, "channel") : `<div class="empty"><b>No sales yet</b>Website, Etsy and direct sales are shown separately.</div>`;
+  }
+  if (home.tab === "reports") {
+    const months = [], t = today();
+    let y = +t.slice(0, 4), m = +t.slice(5, 7);
+    for (let i = 0; i < 12; i++) { months.unshift(y + "-" + String(m).padStart(2, "0")); if (--m < 1) { m = 12; y--; } }
+    const rows = months.map((mk) => ({ mk, a: aggregate(mk + "-01", mk + "-31") }));
+    const tot = rows.reduce((t2, x) => ({ orders: t2.orders + x.a.orders, rev: t2.rev + x.a.rev, cost: t2.cost + x.a.cost, fees: t2.fees + x.a.fees, profit: t2.profit + x.a.profit, exp: t2.exp + x.a.exp, net: t2.net + x.a.net }), { orders: 0, rev: 0, cost: 0, fees: 0, profit: 0, exp: 0, net: 0 });
+    const tr = (label, a, strong) => `<tr${strong ? ' class="tot"' : ""}><td>${label}</td><td>${a.orders}</td><td>${money(a.rev)}</td><td>${money(a.cost)}</td><td>${money(a.fees)}</td><td>${money(a.profit)}</td><td>${money(a.exp)}</td><td class="${a.net < 0 ? "bad" : ""}">${money(a.net)}</td><td>${a.rev > 0 ? pct1(a.net / a.rev) : "–"}</td></tr>`;
+    $("hPnl").innerHTML = `<table class="rep"><thead><tr><th scope="col">Month</th><th scope="col">Orders</th><th scope="col">Revenue</th><th scope="col">Costs</th><th scope="col">Fees</th><th scope="col">Gross profit</th><th scope="col">Expenses</th><th scope="col">Net profit</th><th scope="col">Net margin</th></tr></thead><tbody>${rows.map((x) => tr(monLabel(x.mk), x.a)).join("")}</tbody><tfoot>${tr("Last 12 months", tot, true)}</tfoot></table>`;
+    const pr = [...A.byProd.values()].sort((a, b) => b.profit - a.profit);
+    $("hProd").innerHTML = pr.length ? `<table class="rep"><thead><tr><th scope="col">Product</th><th scope="col">Sold</th><th scope="col">Revenue</th><th scope="col">Profit</th><th scope="col">Margin</th></tr></thead><tbody>${pr.map((p) => `<tr><td>${esc(p.name)}</td><td>${p.units}</td><td>${money(p.rev)}</td><td class="${p.profit < 0 ? "bad" : ""}">${money(p.profit)}</td><td>${p.rev > 0 ? pct1(p.profit / p.rev) : "–"}</td></tr>`).join("")}</tbody></table>` : `<div class="empty"><b>No sales in this period</b>Pick a longer period above.</div>`;
+    $("hProdPeriod").textContent = HOME_PERIODS.find((x) => x[0] === home.period)[1].toLowerCase();
+  }
+  if (home.tab === "expenses") renderExpenses(r);
+  if (home.tab === "data") {
+    $("bk_info").textContent = `${state.products.size} products · ${state.orders.length} order rows · ${home.expenses.length} expenses`;
+  }
+}
+
+function renderExpenses(r) {
+  if (!$("x_cat").options.length) $("x_cat").innerHTML = EXP_CATS.map((c) => `<option>${esc(c)}</option>`).join("");
+  if (!$("x_date").value) $("x_date").value = today();
+  const list = home.expenses.filter((e) => e.date >= r.from && e.date <= r.to).sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+  const total = list.reduce((t, e) => t + num(e.amount), 0);
+  $("xTotal").textContent = money(total);
+  const cats = new Map(); list.forEach((e) => cats.set(e.category || "Other", (cats.get(e.category || "Other") || 0) + num(e.amount)));
+  const rows = [...cats].map(([name, v]) => ({ name, v })).sort((a, b) => b.v - a.v);
+  $("xCats").innerHTML = rows.length ? rankHtml(rows, "v", (c) => money(c.v)) : "";
+  $("xList").innerHTML = list.length
+    ? list.map((e) => `<div class="xrow"><div style="min-width:0"><b class="num">${money(num(e.amount))}</b> <span class="hint" style="margin:0">· ${esc(e.category || "Other")}</span><div class="hint" style="margin:2px 0 0;overflow-wrap:anywhere">${esc(e.date)}${e.note ? " · " + esc(e.note) : ""}</div></div><button class="btn danger" type="button" data-xdel="${esc(e.id)}">Delete</button></div>`).join("")
+    : `<div class="empty"><b>No expenses in this period</b>Add the things you buy for the business (ink, blanks, shipping, software) so your net profit is real.</div>`;
+}
+
+async function addExpense(x) {
+  const id = "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), body = { ...x, createdAt: Date.now() };
+  if (store) await store.collection("expenses").doc(id).set(body);
+  else { home.expenses.push({ id, ...body }); persistLocal(); renderHome(); }
+}
+async function removeExpense(id) {
+  if (store) await store.collection("expenses").doc(id).delete();
+  else { home.expenses = home.expenses.filter((x) => x.id !== id); persistLocal(); renderHome(); }
+}
+
+/* ---------- CSV export and backup / restore ---------- */
+const csvCell = (v) => { v = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const csvOf = (head, rows) => "﻿" + [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+async function downloadCsv(name, text) { const ok = await saveFile(new Blob([text], { type: "text/csv;charset=utf-8" }), name + "-" + today() + ".csv", "text/csv"); if (ok) toast("Saved " + name + ".csv"); }
+const c2 = (n) => (Math.round(num(n) * 100) / 100).toFixed(2);
+function exportOrders() {
+  const r = homeRange(), rows = [];
+  for (const g of orderGroups()) {
+    const s = gStats(g); if (!s.date || s.date < r.from || s.date > r.to) continue;
+    g.items.forEach((x) => rows.push([x.orderNo || String(x.id).slice(-6).toUpperCase(), x.date, channelOf(x), x.product, x.qty, c2(x.unitPrice), c2(x.unitCost), c2(num(x.unitPrice) * num(x.qty)), c2(num(x.unitCost) * num(x.qty)), c2(s.gross > 0 ? s.fees * (num(x.unitPrice) * num(x.qty)) / s.gross : 0), c2((num(x.unitPrice) - num(x.unitCost)) * num(x.qty) - (s.gross > 0 ? s.fees * (num(x.unitPrice) * num(x.qty)) / s.gross : 0)), paymentOf(x), stageOf(x), x.buyer || "", x.orderTotal ? c2(x.orderTotal) : "", x.refundedAmount ? c2(x.refundedAmount) : ""]));
+  }
+  rows.sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+  downloadCsv("orders", csvOf(["Order", "Date", "Channel", "Product", "Qty", "Unit price", "Unit cost", "Revenue", "Cost", "Est. fees", "Profit after fees", "Payment", "Stage", "Buyer", "Customer paid (incl. shipping/tax)", "Refunded"], rows));
+}
+function exportExpenses() {
+  const r = homeRange();
+  const rows = home.expenses.filter((e) => e.date >= r.from && e.date <= r.to).sort((a, b) => (a.date || "").localeCompare(b.date || "")).map((e) => [e.date, e.category, c2(e.amount), e.note || ""]);
+  downloadCsv("expenses", csvOf(["Date", "Category", "Amount", "Vendor / note"], rows));
+}
+function exportProducts() {
+  const rows = [...state.products.values()].sort((a, b) => (a.name || "").localeCompare(b.name || "")).map((p) => { const c = calc(p); return [p.name, p.process, c2(c.cost), c2(c.sell), c2(c.fee), c2(c.profit), (c.margin * 100).toFixed(1) + "%", c.status]; });
+  downloadCsv("products", csvOf(["Product", "Process", "Cost per unit", "Selling price", "Etsy fees", "Profit per unit", "Margin", "Status"], rows));
+}
+function exportPnl() {
+  const t = today(); let y = +t.slice(0, 4), m = +t.slice(5, 7); const months = [];
+  for (let i = 0; i < 12; i++) { months.unshift(y + "-" + String(m).padStart(2, "0")); if (--m < 1) { m = 12; y--; } }
+  const rows = months.map((mk) => { const a = aggregate(mk + "-01", mk + "-31"); return [mk, a.orders, c2(a.rev), c2(a.cost), c2(a.fees), c2(a.profit), c2(a.exp), c2(a.net), a.rev > 0 ? (a.net / a.rev * 100).toFixed(1) + "%" : ""]; });
+  downloadCsv("profit-and-loss", csvOf(["Month", "Orders", "Revenue", "Costs", "Est. fees", "Gross profit", "Expenses", "Net profit", "Net margin"], rows));
+}
+function makeBackup() {
+  return { kind: "prajo-backup", version: 1, exportedAt: new Date().toISOString(), settings: state.settings, products: [...state.products.entries()], orders: state.orders, expenses: home.expenses };
+}
+async function downloadBackup() {
+  const ok = await saveFile(new Blob([JSON.stringify(makeBackup())], { type: "application/json" }), "prajo-backup-" + today() + ".json", "application/json");
+  if (ok) { try { localStorage.setItem("prajo:lastBackup", String(Date.now())); } catch {} toast("Backup saved. Keep it somewhere safe"); renderHome(); }
+}
+const okId = (s) => typeof s === "string" && /^[\w-]{1,80}$/.test(s);
+function checkBackup(j) {
+  if (!j || j.kind !== "prajo-backup" || !Array.isArray(j.products) || !Array.isArray(j.orders)) throw new Error("This isn't a PrAjo backup file.");
+  const prods = j.products.filter((p) => Array.isArray(p) && okId(p[0]) && p[1] && typeof p[1] === "object").slice(0, 5000);
+  const orders = j.orders.filter((o) => o && typeof o === "object" && okId(o.id)).slice(0, 50000);
+  const expenses = (Array.isArray(j.expenses) ? j.expenses : []).filter((o) => o && typeof o === "object" && okId(o.id)).slice(0, 50000);
+  const settings = j.settings && typeof j.settings === "object" ? j.settings : null;
+  return { prods, orders, expenses, settings };
+}
+async function applyBackup(b) {
+  const strip = (o) => { const { id, ...rest } = o; return rest; };
+  if (store) {
+    if (b.settings) await store.doc("app/settings").set({ ...DEFAULT_SETTINGS, ...b.settings });
+    for (const [id, p] of b.prods) await store.collection("products").doc(id).set(p);
+    for (const o of b.orders) await store.collection("orders").doc(o.id).set(strip(o));
+    for (const x of b.expenses) await store.collection("expenses").doc(x.id).set(strip(x));
+  } else {
+    if (b.settings) state.settings = { ...DEFAULT_SETTINGS, ...b.settings };
+    b.prods.forEach(([id, p]) => state.products.set(id, p));
+    const byId = new Map(state.orders.map((o) => [o.id, o])); b.orders.forEach((o) => byId.set(o.id, o)); state.orders = [...byId.values()];
+    const ex = new Map(home.expenses.map((o) => [o.id, o])); b.expenses.forEach((o) => ex.set(o.id, o)); home.expenses = [...ex.values()];
+    persistLocal(); applyRemote();
+  }
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("#view-home button, #view-home .hit");
+  if (!t) return;
+  if (t.dataset.ht) { home.tab = t.dataset.ht; try { localStorage.setItem("prajo:hometab", home.tab); } catch {} renderHome(); return; }
+  if (t.dataset.hp) { home.period = t.dataset.hp; try { localStorage.setItem("prajo:homeperiod", home.period); } catch {} renderHome(); return; }
+  if (t.dataset.ha != null) { const a = homeActs[+t.dataset.ha]; if (a) a.go(); return; }
+  if (t.dataset.i != null && t.classList.contains("hit")) {
+    const b = home.buckets[+t.dataset.i]; if (!b) return;
+    document.querySelectorAll("#hChartBox .hit.on").forEach((x) => x.classList.remove("on")); t.classList.add("on");
+    const when = /^\d{4}-\d{2}$/.test(b.k) ? b.label : home.buckets.length && b.k.length === 10 && home.buckets[1] && daysBetween(home.buckets[0].k, home.buckets[1].k) === 7 ? "Week of " + b.label : b.label;
+    $("hTip").innerHTML = `<b>${esc(when)}</b> · ${b.orders} order${b.orders === 1 ? "" : "s"} · revenue ${money(b.rev)} · profit <span class="${b.profit < 0 ? "bad" : "good"}">${money(b.profit)}</span> <button class="btn ghost" type="button" data-dd="bucket" data-dv="${+t.dataset.i}" style="min-height:36px;padding:4px 12px;margin-left:6px">See these orders</button>`;
+    return;
+  }
+  if (t.id === "x_add") {
+    const amt = num($("x_amt").value), date = $("x_date").value || today();
+    if (!(amt > 0)) { toast("Enter an amount"); $("x_amt").focus(); return; }
+    t.disabled = true;
+    try { await addExpense({ date, amount: Math.round(amt * 100) / 100, category: $("x_cat").value, note: $("x_note").value.trim().slice(0, 120) }); $("x_amt").value = ""; $("x_note").value = ""; toast("Expense added"); }
+    catch { toast("Could not save. Try again"); }
+    t.disabled = false; return;
+  }
+  if (t.dataset.xdel) {
+    if (t.dataset.armed) { try { await removeExpense(t.dataset.xdel); toast("Deleted"); } catch { toast("Could not delete"); } return; }
+    t.dataset.armed = "1"; t.textContent = "Tap again to delete"; setTimeout(() => { if (t.isConnected) { delete t.dataset.armed; t.textContent = "Delete"; } }, 3500); return;
+  }
+  if (t.id === "ex_orders") return exportOrders();
+  if (t.id === "ex_expenses") return exportExpenses();
+  if (t.id === "ex_products") return exportProducts();
+  if (t.id === "ex_pnl" || t.id === "hCsvPnl") return exportPnl();
+  if (t.id === "bk_dl") return downloadBackup();
+  if (t.id === "bk_apply" && home.restore) {
+    if (!t.dataset.armed) { t.dataset.armed = "1"; t.textContent = "Tap again to restore"; setTimeout(() => { if (t.isConnected) { delete t.dataset.armed; t.textContent = "Restore this backup"; } }, 4000); return; }
+    t.disabled = true; t.textContent = "Restoring…";
+    try { await applyBackup(home.restore); toast("Backup restored"); home.restore = null; $("bk_pick").value = ""; $("bk_review").hidden = true; renderHome(); }
+    catch { toast("Restore failed. Nothing was deleted"); }
+    t.disabled = false; t.textContent = "Restore this backup"; return;
+  }
+});
+$("bk_pick").addEventListener("change", async () => {
+  const f = $("bk_pick").files[0]; home.restore = null; $("bk_review").hidden = true; if (!f) return;
+  try {
+    if (f.size > 25 * 1024 * 1024) throw new Error("That file is too large to be a backup.");
+    const b = checkBackup(JSON.parse(await f.text()));
+    home.restore = b;
+    $("bk_sum").textContent = `Found ${b.prods.length} products, ${b.orders.length} order rows and ${b.expenses.length} expenses${b.settings ? ", plus your settings" : ""}. Restoring adds them and replaces any record with the same ID. Nothing is deleted.`;
+    $("bk_review").hidden = false;
+  } catch (e) { toast(e.message || "Could not read that file"); }
+});
+$("o_search").addEventListener("input", () => { clearTimeout(window.__osT); window.__osT = setTimeout(() => { orderLimit = 30; renderOrders(); }, 160); });
+
+/* Overhead suggestion: business costs not already inside a product's cost (software, marketing, equipment, other), spread over the items sold in 90 days */
+function overheadSuggestion() {
+  const to = today(), from = addDays(to, -89), cats = ["Software & subscriptions", "Marketing & fees", "Equipment & tools", "Other"];
+  const exp = home.expenses.filter((e) => e.date >= from && e.date <= to && cats.includes(e.category)).reduce((t2, e) => t2 + num(e.amount), 0);
+  const units = aggregate(from, to).units;
+  return units >= 10 && exp > 0 ? { per: exp / units, exp, units } : null;
+}
+function renderOverheadHint() {
+  const el = $("ovHint"); if (!el) return;
+  const g = overheadSuggestion();
+  el.hidden = !g;
+  if (g) el.innerHTML = `From your logged expenses: about <b>${money(g.per)}</b> per item sold (${money(g.exp)} of software, marketing, equipment and other costs over ${g.units} items in the last 90 days). <button class="btn ghost" type="button" id="ovUse" style="min-height:36px;padding:4px 12px">Use ${money(g.per)}</button>`;
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#ovUse")) return;
+  const g = overheadSuggestion(); if (!g || !state.draft) return;
+  state.draft.overhead = g.per.toFixed(2); markDirty(); writeInputs(); renderCalc(); toast("Overhead set. Tap Save to keep it");
+});
+
+/* ---------- drill-downs: every Home number opens its breakdown ---------- */
+const PERIOD_NAME = { "7d": "Last 7 days", "30d": "Last 30 days", "90d": "Last 90 days", ytd: "This year", all: "All time" };
+const periodText = (r) => r.custom ? (r.from === r.to ? "One day" : r.custom + " · " + shortDay(r.from) + " – " + shortDay(r.to)) : PERIOD_NAME[home.period] + (r.days == null ? "" : " · " + shortDay(r.from) + " – " + shortDay(r.to));
+function periodRows(from, to) { return orderGroups().map((g) => ({ g, s: gStats(g) })).filter((x) => x.s.date && x.s.date >= from && x.s.date <= to); }
+const wfRow = (label, val, cls, strong) => `<div class="wf${strong ? " t" : ""}"><span>${label}</span><b class="num ${cls || ""}">${val}</b></div>`;
+const sect = (h, inner) => `<section class="dsec"><h4>${h}</h4>${inner}</section>`;
+const cmpLine = (cur, prev, f = money, inverse = false) => prev == null ? "" : `<div class="hint" style="margin:2px 0 0">${deltaHtml(cur, prev, inverse)} · previous period was ${f(prev)}</div>`;
+const pts = (cur, prev) => prev == null ? "" : `<div class="hint" style="margin:2px 0 0">${Math.abs(cur - prev) < 0.0005 ? "same as" : `<b class="${cur >= prev ? "good" : "bad"}">${cur >= prev ? "▲" : "▼"} ${Math.abs((cur - prev) * 100).toFixed(1)} points</b> vs`} the previous period (${pct1(prev)})</div>`;
+
+function drillRow(x, mode) {
+  const o = x.s.o, names = [...new Set(x.g.items.map((i) => i.product || "Item"))];
+  const title = names.length > 1 ? `${names.length} items` : names[0] || "Item";
+  const pay = paymentOf(o);
+  const tags = (pay === "Unpaid" ? `<span class="tag warn">Unpaid</span>` : pay === "Refunded" ? `<span class="tag bad">Refunded</span>` : o.refundedAmount ? `<span class="tag warn">Part refund</span>` : "") + (x.s.noCost ? `<span class="tag warn">No cost</span>` : "");
+  const main = mode === "profit" ? x.s.profit : x.s.counted ? x.s.rev : x.s.gross;
+  const sub = mode === "profit" ? `${money(x.s.rev)} sale${x.s.rev > 0 ? " · " + pct1(x.s.profit / x.s.rev) : ""}` : x.s.counted ? `profit ${money(x.s.profit)}` : "not counted yet";
+  return `<button type="button" class="drow" data-go="${esc(x.g.key)}" data-ono="${esc(String(o.orderNo || ""))}"><span class="d1"><b>${esc(title)}</b><small>${esc(x.s.date)}${o.orderNo ? " · #" + esc(String(o.orderNo)) : ""}${o.buyer ? " · " + esc(o.buyer) : ""} ${tags}</small></span><span class="d2 num"><b class="${main < 0 ? "bad" : ""}">${money(main)}</b><small>${sub}</small></span></button>`;
+}
+function orderList(items, mode, d, opts = {}) {
+  if (!items.length) return `<div class="empty"><b>Nothing here</b>No orders in this period.</div>`;
+  const worstFirst = mode === "profit";
+  const sorted = [...items].sort(d.sort === "big"
+    ? (a, b) => worstFirst ? a.s.profit - b.s.profit : (b.s.counted ? b.s.rev : b.s.gross) - (a.s.counted ? a.s.rev : a.s.gross)
+    : (a, b) => (b.s.date || "").localeCompare(a.s.date || "") || (b.s.o.createdAt || 0) - (a.s.o.createdAt || 0));
+  const lim = opts.limit || d.limit, shown = sorted.slice(0, lim);
+  const seg = opts.noSort ? "" : `<div class="seg seg-full" role="group" aria-label="Sort orders" style="margin-bottom:10px"><button type="button" data-dsort="new" aria-pressed="${d.sort !== "big"}">Newest</button><button type="button" data-dsort="big" aria-pressed="${d.sort === "big"}">${worstFirst ? "Least profit first" : "Biggest first"}</button></div>`;
+  return seg + `<div class="dlist">${shown.map((x) => drillRow(x, mode)).join("")}</div>` + (sorted.length > lim && !opts.limit ? `<button class="btn" type="button" data-dmore="1" style="margin-top:10px;width:100%">Show more (${sorted.length - lim} more)</button>` : "");
+}
+const rankBox = (...a) => `<div class="rank">${rankHtml(...a)}</div>`;
+const mapRows = (m, f) => [...m.values()].map(f);
+const chanRank = (A, key, fmt) => { const rows = [...A.byChan.values()].sort((a, b) => b[key] - a[key]); return rows.length ? rankBox(rows.map((c) => ({ ...c, v: c[key] })), "v", (c) => fmt(c), "channel") : `<div class="hint">No sales yet.</div>`; };
+const prodRank = (A, key, fmt, n = 8) => { const rows = [...A.byProd.values()].sort((a, b) => b[key] - a[key]).slice(0, n); return rows.length ? rankBox(rows.map((p) => ({ ...p, v: p[key] })), "v", (p) => fmt(p), "product") : `<div class="hint">No sales yet.</div>`; };
+
+function openDrill(kind, arg, range) {
+  home.drillFrom = document.activeElement;
+  home.drill = { kind, arg, range: range || null, sort: kind === "profit" ? "big" : "new", limit: 12 };
+  $("drill").hidden = false; document.body.style.overflow = "hidden";
+  renderDrill();
+  $("drillBody").scrollTop = 0; $("drillX").focus();
+}
+function closeDrill() {
+  $("drill").hidden = true; document.body.style.overflow = ""; home.drill = null;
+  const f = home.drillFrom; home.drillFrom = null; try { if (f && f.isConnected) f.focus(); } catch {}
+}
+function renderDrill() {
+  const d = home.drill; if (!d) return;
+  const r = d.range || homeRange(), A = aggregate(r.from, r.to), P = r.prevFrom && !d.range ? aggregate(r.prevFrom, r.prevTo) : null;
+  const rows = periodRows(r.from, r.to), counted = rows.filter((x) => x.s.counted && x.s.rev > 0);
+  const thin = num(state.settings.thin), margin = A.rev > 0 ? A.profit / A.rev : 0;
+  const big = (v, cls) => `<div class="big num ${cls || ""}">${v}</div>`;
+  let title = "", body = "";
+  switch (d.kind) {
+    case "rev": {
+      title = "Revenue";
+      const paid = rows.filter((x) => x.s.counted), gross = paid.reduce((t, x) => t + x.s.gross, 0), refunds = paid.reduce((t, x) => t + num(x.s.refunded), 0);
+      const unpaid = rows.filter((x) => !x.s.counted);
+      body = big(money(A.rev)) + cmpLine(A.rev, P && P.rev) +
+        sect("How it adds up", wfRow("Sales from paid orders", money(gross)) + wfRow("Refunds", "-" + money(refunds), refunds > 0 ? "bad" : "") + wfRow("Revenue", money(A.rev), "", true)) +
+        sect("By channel", chanRank(A, "rev", (c) => `${money(c.rev)} <span class="hint" style="margin:0">· ${A.rev > 0 ? Math.round((c.rev / A.rev) * 100) : 0}%</span>`)) +
+        sect("By product", prodRank(A, "rev", (p) => `${money(p.rev)} <span class="hint" style="margin:0">· ${p.units} sold</span>`)) +
+        sect(`Orders (${counted.length})`, orderList(counted, "rev", d)) +
+        (unpaid.length ? sect(`Waiting for payment (${unpaid.length}), not counted`, orderList(unpaid, "rev", d, { limit: 8, noSort: true })) : "");
+      break;
+    }
+    case "profit": {
+      title = "Profit";
+      body = big(money(A.profit), A.profit < 0 ? "bad" : "") + cmpLine(A.profit, P && P.profit) +
+        sect("How it adds up", wfRow("Revenue", money(A.rev)) + wfRow("Product costs", "-" + money(A.cost)) + wfRow("Estimated Etsy and card fees", "-" + money(A.fees)) + wfRow("Profit", money(A.profit), A.profit < 0 ? "bad" : "", true) +
+          `<p class="hint" style="margin:8px 0 0">${A.rev > 0 ? `Margin ${pct1(margin)}. Your healthy minimum is ${thin}%.` : ""}${A.noCost ? ` ${A.noCost} order${A.noCost === 1 ? " has" : "s have"} no cost recorded, so profit is overstated.` : ""}</p>`) +
+        sect("By channel", `<div class="dlist">${[...A.byChan.values()].sort((a, b) => b.profit - a.profit).map((c) => `<div class="drow static"><span class="d1"><b>${esc(c.name)}</b><small>${c.orders} order${c.orders === 1 ? "" : "s"} · ${money(c.rev)} sales</small></span><span class="d2 num"><b class="${c.profit < 0 ? "bad" : ""}">${money(c.profit)}</b><small>${c.rev > 0 ? pct1(c.profit / c.rev) : "–"} margin</small></span></div>`).join("") || '<div class="hint">No sales yet.</div>'}</div>`) +
+        sect("By product", prodRank(A, "profit", (p) => `${money(p.profit)} <span class="hint" style="margin:0">· ${p.rev > 0 ? pct1(p.profit / p.rev) : "–"}</span>`)) +
+        sect(`Orders (${counted.length})`, orderList(counted, "profit", d));
+      break;
+    }
+    case "exp": {
+      title = "Expenses";
+      const list = home.expenses.filter((e) => e.date >= r.from && e.date <= r.to).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const cats = new Map(); list.forEach((e) => cats.set(e.category || "Other", (cats.get(e.category || "Other") || 0) + num(e.amount)));
+      const crow = [...cats].map(([name, v]) => ({ name, v })).sort((a, b) => b.v - a.v);
+      body = big(money(A.exp)) + cmpLine(A.exp, P && P.exp, money, true) +
+        sect("By category", crow.length ? rankBox(crow, "v", (c) => `${money(c.v)} <span class="hint" style="margin:0">· ${A.exp > 0 ? Math.round((c.v / A.exp) * 100) : 0}%</span>`) : `<div class="hint">No expenses in this period.</div>`) +
+        sect(`Expenses (${list.length})`, list.length ? `<div class="dlist">${list.slice(0, d.limit * 2).map((e) => `<button type="button" class="drow" data-goexp="1"><span class="d1"><b>${esc(e.category || "Other")}</b><small>${esc(e.date)}${e.note ? " · " + esc(e.note) : ""}</small></span><span class="d2 num"><b>${money(num(e.amount))}</b></span></button>`).join("")}</div>${list.length > d.limit * 2 ? `<button class="btn" type="button" data-dmore="1" style="margin-top:10px;width:100%">Show more (${list.length - d.limit * 2} more)</button>` : ""}` : `<div class="empty"><b>No expenses logged</b>Add what you buy for the business so net profit is real.</div>`) +
+        `<button class="btn primary" type="button" data-goexp="1">Add or edit expenses</button>`;
+      break;
+    }
+    case "net": {
+      title = "Net profit";
+      const months = []; const t = today(); let y = +t.slice(0, 4), m = +t.slice(5, 7);
+      for (let i = 0; i < 6; i++) { months.push(y + "-" + String(m).padStart(2, "0")); if (--m < 1) { m = 12; y--; } }
+      const mrows = months.map((mk) => ({ mk, a: aggregate(mk + "-01", mk + "-31") }));
+      body = big(money(A.net), A.net < 0 ? "bad" : "good") + cmpLine(A.net, P && P.net) +
+        sect("How it adds up", wfRow("Revenue", money(A.rev)) + wfRow("Product costs", "-" + money(A.cost)) + wfRow("Estimated fees", "-" + money(A.fees)) + wfRow("Profit", money(A.profit), A.profit < 0 ? "bad" : "", true) + wfRow("Expenses", "-" + money(A.exp)) + wfRow("Net profit", money(A.net), A.net < 0 ? "bad" : "good", true) +
+          `<p class="hint" style="margin:8px 0 0">${A.net < 0 && margin > 0 ? `At your current ${pct1(margin)} margin you need about <b>${money(-A.net / margin)}</b> more in sales to cover your expenses.` : A.net >= 0 && A.rev > 0 ? `You kept ${pct1(A.net / A.rev)} of every sales dollar after all costs.` : ""}</p>`) +
+        sect("Last 6 months", `<div class="dlist">${mrows.map((x) => `<div class="drow static"><span class="d1"><b>${monLabel(x.mk)}</b><small>${x.a.orders} order${x.a.orders === 1 ? "" : "s"} · ${money(x.a.rev)} sales · ${money(x.a.exp)} expenses</small></span><span class="d2 num"><b class="${x.a.net < 0 ? "bad" : "good"}">${money(x.a.net)}</b></span></div>`).join("")}</div>`) +
+        `<button class="btn" type="button" data-goreports="1">Open the full monthly report</button>`;
+      break;
+    }
+    case "orders": {
+      title = "Orders";
+      const buyers = new Map(); counted.forEach((x) => { const b = (x.s.o.buyer || "").trim(); if (b) buyers.set(b.toLowerCase(), { name: b, n: (buyers.get(b.toLowerCase())?.n || 0) + 1 }); });
+      const repeat = [...buyers.values()].filter((b) => b.n > 1).sort((a, b) => b.n - a.n).slice(0, 6);
+      body = big(String(A.orders)) + cmpLine(A.orders, P && P.orders, (n) => String(n)) +
+        (r.days ? `<div class="hint" style="margin:2px 0 0">About ${(A.orders / r.days).toFixed(1)} orders a day</div>` : "") +
+        sect("By channel", A.byChan.size ? rankBox([...A.byChan.values()].map((c) => ({ ...c, v: c.orders })).sort((a, b) => b.v - a.v), "v", (c) => `${c.orders} order${c.orders === 1 ? "" : "s"}`, "channel") : `<div class="hint">No orders yet.</div>`) +
+        (repeat.length ? sect("Repeat customers", rankBox(repeat.map((b) => ({ name: b.name, v: b.n })), "v", (b) => `${b.v} orders`)) : "") +
+        sect(`All orders (${counted.length})`, orderList(counted, "rev", d));
+      break;
+    }
+    case "avg": {
+      title = "Average order";
+      const avg = A.orders ? A.rev / A.orders : 0, pav = P && P.orders ? P.rev / P.orders : P ? 0 : null;
+      const sizes = [["Under $10", 0, 10], ["$10 to $25", 10, 25], ["$25 to $50", 25, 50], ["$50 to $100", 50, 100], ["$100 and over", 100, 1e12]].map(([name, lo, hi]) => ({ name, v: counted.filter((x) => x.s.rev >= lo && x.s.rev < hi).length })).filter((x) => x.v > 0);
+      body = big(money(avg)) + cmpLine(avg, pav) +
+        sect("Order sizes", sizes.length ? rankBox(sizes, "v", (x) => `${x.v} order${x.v === 1 ? "" : "s"}`) : `<div class="hint">No orders yet.</div>`) +
+        sect("Average by channel", A.byChan.size ? rankBox([...A.byChan.values()].map((c) => ({ name: c.name, v: c.orders ? c.rev / c.orders : 0 })).sort((a, b) => b.v - a.v), "v", (c) => money(c.v)) : `<div class="hint">No orders yet.</div>`) +
+        sect("Biggest orders", orderList(counted, "rev", { ...d, sort: "big" }, { limit: 5, noSort: true }));
+      break;
+    }
+    case "items": {
+      title = "Items sold";
+      const prev = P ? P.byProd : new Map();
+      const prods = [...A.byProd.values()].sort((a, b) => b.units - a.units);
+      body = big(String(A.units)) + cmpLine(A.units, P && P.units, (n) => String(n)) +
+        sect("By product", prods.length ? `<div class="dlist">${prods.map((p) => { const pu = P ? (prev.get(p.name)?.units || 0) : null; return `<button type="button" class="drow" data-dd="product" data-dv="${esc(p.name)}"><span class="d1"><b>${esc(p.name)}</b><small>${money(p.rev)} sales</small></span><span class="d2 num"><b>${p.units}</b><small>${pu == null ? "" : pu === 0 ? "new" : (p.units >= pu ? "▲ " : "▼ ") + Math.abs(p.units - pu) + " vs " + pu}</small></span></button>`; }).join("")}</div>` : `<div class="hint">No sales yet.</div>`);
+      break;
+    }
+    case "margin": {
+      title = "Profit margin";
+      const pm = P && P.rev > 0 ? P.profit / P.rev : null;
+      const prods = [...A.byProd.values()].filter((p) => p.rev > 0).map((p) => ({ ...p, m: p.profit / p.rev })).sort((a, b) => a.m - b.m);
+      body = big(A.rev > 0 ? pct1(margin) : "–", A.rev > 0 && margin * 100 < thin ? "bad" : "") + pts(margin, pm) +
+        `<div class="hint" style="margin:0">Your healthy minimum is ${thin}%. Margin is profit after product costs and estimated fees, divided by revenue.</div>` +
+        sect("By product, lowest first", prods.length ? `<div class="dlist">${prods.map((p) => `<button type="button" class="drow" data-dd="product" data-dv="${esc(p.name)}"><span class="d1"><b>${esc(p.name)}</b><small>${p.units} sold · ${money(p.profit)} profit${p.m * 100 < thin ? ' <span class="tag warn">Below healthy</span>' : ""}</small></span><span class="d2 num"><b class="${p.m * 100 < thin ? "bad" : "good"}">${pct1(p.m)}</b></span></button>`).join("")}</div>` : `<div class="hint">No sales yet.</div>`) +
+        sect("By channel", `<div class="dlist">${[...A.byChan.values()].filter((c) => c.rev > 0).sort((a, b) => a.profit / a.rev - b.profit / b.rev).map((c) => `<div class="drow static"><span class="d1"><b>${esc(c.name)}</b><small>${money(c.rev)} sales</small></span><span class="d2 num"><b class="${(c.profit / c.rev) * 100 < thin ? "bad" : "good"}">${pct1(c.profit / c.rev)}</b></span></div>`).join("") || '<div class="hint">No sales yet.</div>'}</div>`);
+      break;
+    }
+    case "product": {
+      const name = d.arg; title = name;
+      const a = A.byProd.get(name) || { units: 0, rev: 0, profit: 0 }, pa = P && P.byProd.get(name);
+      const mine = rows.filter((x) => x.g.items.some((i) => (i.product || "Item") === name));
+      body = big(money(a.rev)) + cmpLine(a.rev, P ? (pa ? pa.rev : 0) : null) +
+        sect("This product", wfRow("Sold", String(a.units)) + wfRow("Revenue", money(a.rev)) + wfRow("Profit", money(a.profit), a.profit < 0 ? "bad" : "", true) + wfRow("Margin", a.rev > 0 ? pct1(a.profit / a.rev) : "–")) +
+        sect(`Orders (${mine.filter((x) => x.s.counted).length})`, orderList(mine, "rev", d));
+      break;
+    }
+    case "channel": {
+      const name = d.arg; title = name + " sales";
+      const c = A.byChan.get(name) || { orders: 0, rev: 0, profit: 0 }, pc = P && P.byChan.get(name);
+      const mine = rows.filter((x) => channelOf(x.s.o) === name);
+      body = big(money(c.rev)) + cmpLine(c.rev, P ? (pc ? pc.rev : 0) : null) +
+        sect("This channel", wfRow("Orders", String(c.orders)) + wfRow("Revenue", money(c.rev)) + wfRow("Profit after fees", money(c.profit), c.profit < 0 ? "bad" : "", true) + wfRow("Margin", c.rev > 0 ? pct1(c.profit / c.rev) : "–")) +
+        sect(`Orders (${mine.filter((x) => x.s.counted).length})`, orderList(mine, "rev", d));
+      break;
+    }
+    case "bucket": {
+      title = r.custom;
+      body = big(money(A.rev)) + `<div class="hint" style="margin:2px 0 0">${A.orders} order${A.orders === 1 ? "" : "s"} · profit <b class="${A.profit < 0 ? "bad" : "good"}">${money(A.profit)}</b></div>` + sect(`Orders (${rows.length})`, orderList(rows, "rev", d));
+      break;
+    }
+  }
+  $("drillTitle").textContent = title;
+  $("drillSub").textContent = periodText(r);
+  $("drillBody").innerHTML = body;
+}
+
+function bucketRange(i) {
+  const b = home.buckets[i]; if (!b) return null;
+  if (home.unit === "month") return { from: b.k + "-01", to: b.k + "-31", days: 30, custom: b.label };
+  if (home.unit === "week") return { from: b.k, to: addDays(b.k, 6), days: 7, custom: "Week of " + b.label };
+  return { from: b.k, to: b.k, days: 1, custom: b.label };
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-kpi], [data-dd], #drill button, #drill .drow, #drill");
+  if (!t) return;
+  if (t.dataset.kpi) { openDrill(t.dataset.kpi); return; }
+  if (t.dataset.dd && !t.closest("#drill")) { if (t.dataset.dd === "bucket") { const r = bucketRange(+t.dataset.dv); if (r) openDrill("bucket", null, r); } else openDrill(t.dataset.dd, t.dataset.dv); return; }
+  if (!t.closest("#drill")) return;
+  if (t.id === "drillX" || (t.id === "drill" && e.target === t)) { closeDrill(); return; }
+  if (t.id === "drill") return;
+  if (!home.drill) return;
+  if (t.dataset.dd) { const d = home.drill; openDrill(t.dataset.dd, t.dataset.dv, d.range && (t.dataset.dd === "product" || t.dataset.dd === "channel") ? d.range : null); return; }
+  if (t.dataset.dsort) { home.drill.sort = t.dataset.dsort; renderDrill(); return; }
+  if (t.dataset.dmore) { home.drill.limit += 12; renderDrill(); return; }
+  if (t.dataset.go != null) { const key = t.dataset.go, ono = t.dataset.ono; closeDrill(); orderFilter = "all"; orderLimit = 30; $("o_search").value = ""; wantOrder = ono || key; show("orders"); return; }
+  if (t.dataset.goexp) { closeDrill(); home.tab = "expenses"; try { localStorage.setItem("prajo:hometab", home.tab); } catch {} renderHome(); window.scrollTo({ top: 0 }); return; }
+  if (t.dataset.goreports) { closeDrill(); home.tab = "reports"; try { localStorage.setItem("prajo:hometab", home.tab); } catch {} renderHome(); window.scrollTo({ top: 0 }); return; }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("drill").hidden) { e.preventDefault(); closeDrill(); } });
+
+
+/* ---------- colour themes (saved per device) ---------- */
+const THEMES = [["saffron", "Saffron", "#f28a24"], ["navy", "Navy & gold", "#d9ab4f"], ["ocean", "Ocean", "#38bdf8"], ["plum", "Plum", "#f0719f"], ["paper", "Light", "#fdebd6"]];
+function currentTheme() { const t = document.documentElement.getAttribute("data-theme") || "navy"; return THEMES.some((x) => x[0] === t) ? t : "navy"; }
+function applyTheme(t, save) {
+  if (!THEMES.some((x) => x[0] === t)) t = "navy";
+  document.documentElement.setAttribute("data-theme", t);
+  if (save) { try { localStorage.setItem("prajo:theme", t); } catch {} }
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue("--saffron-deep").trim() || "#d4561a";
+  renderThemes();
+}
+function renderThemes() {
+  const box = $("themeBox"); if (!box) return;
+  const cur = currentTheme();
+  box.innerHTML = THEMES.map(([k, l, c]) => `<button type="button" data-theme="${k}" aria-pressed="${cur === k}"><i style="background:${c}"></i>${l}</button>`).join("");
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("#themeBox [data-theme]"); if (b) applyTheme(b.dataset.theme, true); });
+applyTheme(currentTheme(), false);
+
 /* ---------- boot ---------- */
 function applyRemote() {
   fillSelect();
@@ -1961,6 +2767,7 @@ function applyRemote() {
   renderCalc();
   if (!$("view-products").hidden) renderProducts();
   if (!$("view-orders").hidden) renderOrders();
+  if (!$("view-home").hidden) renderHome();
 }
 
 function bootLocal(msg) {
@@ -1969,6 +2776,7 @@ function bootLocal(msg) {
   state.settings = { ...DEFAULT_SETTINGS, ...local.read("settings", {}) };
   state.products = new Map(local.read("products", []));
   state.orders = local.read("orders", []);
+  home.expenses = local.read("expenses", []);
   state.loaded = true;
   applyRemote();
 }
@@ -1978,14 +2786,14 @@ try { initialCurrent = localStorage.getItem("prajo:current") || ""; } catch {}
 state.currentId = initialCurrent || null;
 loadDraft(null);
 state.currentId = initialCurrent || null;
-let initialTab = "calc";
-try { initialTab = localStorage.getItem("prajo:tab") || "calc"; } catch {}
+let initialTab = "home";
+try { initialTab = localStorage.getItem("prajo:tab") || "home"; } catch {}
 if (location.hash === "#messages") initialTab = "messages";
 // Telegram links: #order=1001 (or an order id) opens that order; #orders opens the Orders tab.
 let wantOrder = (/^#order=([\w-]+)$/.exec(location.hash) || [])[1] || "";
 if (wantOrder || location.hash === "#orders") initialTab = "orders";
 if (wantOrder) orderFilter = "all";
-show(VIEWS.includes(initialTab) ? initialTab : "calc");
+show(VIEWS.includes(initialTab) ? initialTab : "home");
 
 /* ---------- cloud sync (Supabase) ----------
    Every record is one row in the `docs` table: (user_id, coll, id, data).
@@ -2281,11 +3089,19 @@ async function mfaGate(sb) {
   db.collection("orders").onSnapshot((snap) => {
     state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
     if (!$("view-orders").hidden) renderOrders();
+    if (!$("view-home").hidden) renderHome();
+  }, () => {});
+  db.collection("expenses").onSnapshot((snap) => {
+    home.expenses = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    if (!$("view-home").hidden) renderHome();
   }, () => {});
 })();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) $("updBar").hidden = false; });
+  $("updBar").onclick = () => location.reload();
 }
 </script>
 </body>
