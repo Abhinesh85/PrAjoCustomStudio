@@ -1,0 +1,10 @@
+# Kept off the website when Cloudflare serves it
+.git
+.gitignore
+.assetsignore
+.wrangler
+.claude
+node_modules
+wrangler.jsonc
+cloudflare
+README.md
