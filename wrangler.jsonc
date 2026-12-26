@@ -1,0 +1,11 @@
+{
+  // The pricing app, served by Cloudflare at prajocustomstudio.com/PrAjoCustomStudio/
+  "name": "prajo-pricing",
+  "main": "cloudflare/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
