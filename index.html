@@ -382,6 +382,15 @@ nav.tabs button { position: relative; }
 .themes button[aria-pressed="true"] { border-color: var(--saffron); }
 .themes i { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.18); }
 
+/* Supplies */
+.sup-h { margin: 10px 0 0; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+#supCats { max-width: 100%; overflow-x: auto; margin-bottom: 14px; scrollbar-width: none; }
+#supCats::-webkit-scrollbar { display: none; }
+#supCats button { white-space: nowrap; padding: 9px 12px; }
+.sup-line { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.sup-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; }
+#supFormEl { display: grid; gap: 14px; }
+@media (max-width: 480px) { nav.tabs button { font-size: 10px; letter-spacing: -.01em; min-width: 0; padding-left: 0; padding-right: 0; } }
 /* Home: dashboard, reports, expenses, data */
 .hbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 0 0 14px; }
 .hbar .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
@@ -490,12 +499,28 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
 
 <div class="drill" id="drill" hidden role="dialog" aria-modal="true" aria-labelledby="drillTitle"><div class="drill-card"><div class="drill-head"><div style="min-width:0"><h3 id="drillTitle"></h3><p class="hint" id="drillSub" style="margin:2px 0 0"></p></div><button type="button" class="btn" id="drillX" aria-label="Close details">&times;</button></div><div class="drill-body" id="drillBody"></div></div></div>
 
+<div class="drill" id="supDlg" hidden role="dialog" aria-modal="true" aria-labelledby="supTitle"><div class="drill-card"><div class="drill-head"><h3 id="supTitle">New supply</h3><button type="button" class="btn" id="supX" aria-label="Close">&times;</button></div><div class="drill-body" id="supBody">
+  <form id="supFormEl" novalidate autocomplete="off">
+    <label class="f"><span>Name</span><input class="in" id="s2_name" maxlength="120" placeholder="e.g. UV DTF A film sheets"></label>
+    <div class="row"><label class="f"><span>Category</span><select class="in" id="s2_category"></select></label><label class="f"><span>Price paid ($)</span><input class="in num" id="s2_price" inputmode="decimal" placeholder="0.00"></label></div>
+    <div class="row"><label class="f"><span>Sales tax %</span><input class="in num" id="s2_tax" inputmode="decimal"></label><label class="f"><span>Shipping ($)</span><input class="in num" id="s2_ship" inputmode="decimal"></label></div>
+    <div class="row"><label class="f"><span>Pack contains</span><input class="in num" id="s2_packQty" inputmode="decimal"></label><label class="f"><span>Counted in</span><input class="in" id="s2_unit" list="supUnits" maxlength="20" placeholder="pieces, sheets, ml, cm"></label></div>
+    <datalist id="supUnits"><option>pieces</option><option>sheets</option><option>ml</option><option>cm</option><option>inches</option><option>feet</option><option>grams</option><option>wipes</option><option>sets</option><option>rolls</option></datalist>
+    <div class="pill-note num" id="supUnit"></div>
+    <p class="hint" id="supUsed" style="margin:0" hidden></p>
+    <div class="row"><label class="f"><span>Bought from</span><input class="in" id="s2_vendor" maxlength="60" placeholder="e.g. xTool"></label><label class="f"><span>Date bought</span><input class="in" id="s2_date" type="date"></label></div>
+    <label class="f"><span>Note</span><input class="in" id="s2_note" maxlength="160" placeholder="Order number, link or size"></label>
+    <button class="btn primary" type="submit">Save supply</button>
+    <button class="btn danger" type="button" id="supDel" hidden>Delete supply</button>
+  </form></div></div></div>
+
 <button class="upd" id="updBar" type="button" hidden>A new version is ready. Tap to refresh</button>
 
 <nav class="tabs" role="tablist" aria-label="Sections">
   <button role="tab" id="tab-home" data-view="home" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</button>
   <button role="tab" id="tab-calc" data-view="calc" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15v3M8 18h2M12 18h2"/></svg>Calculator</button>
   <button role="tab" id="tab-products" data-view="products" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h10l1 4H6z"/><path d="M6 8h12l-1 12H7z"/></svg>Products</button>
+  <button role="tab" id="tab-supplies" data-view="supplies" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Supplies</button>
   <button role="tab" id="tab-orders" data-view="orders" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3M8 12h8M8 16h5"/></svg>Orders</button>
   <button role="tab" id="tab-messages" data-view="messages" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Messages<span class="tabbadge" id="msgBadge" hidden></span></button>
   <button role="tab" id="tab-settings" data-view="settings" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button>
@@ -563,6 +588,7 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
             <button class="btn" type="button" id="ex_expenses">Expenses (CSV)</button>
             <button class="btn" type="button" id="ex_pnl">Monthly profit &amp; loss (CSV)</button>
             <button class="btn" type="button" id="ex_products">Products (CSV)</button>
+            <button class="btn" type="button" id="ex_supplies">Supplies (CSV)</button>
           </div>
         </div>
         <div class="card">
@@ -641,6 +667,13 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
         </div>
 
         <div class="card">
+          <h2>Supplies used <button class="btn ghost" type="button" id="supAdd">+ Add supply</button></h2>
+          <p class="hint" style="margin:0">Pick what goes into this product. If one A film sheet makes 5 stickers, enter 1 used and makes 5. Costs come from the Supplies tab.</p>
+          <div id="supLines" class="stack"></div>
+          <p class="hint bad" id="supDup" style="margin:0" hidden></p>
+        </div>
+
+        <div class="card">
           <h2>Labor</h2>
           <div class="row">
             <label class="f"><span>Hands-on minutes / unit</span><input class="in num" id="p_minutes" inputmode="decimal"></label>
@@ -700,6 +733,7 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
         <div class="card">
           <h2>Cost per unit</h2>
           <div class="breakdown num" id="breakdown"></div>
+          <p class="hint" id="covNote" style="margin:0" hidden></p>
         </div>
         <div class="tier hero-tier" id="priceCard">
           <div class="lbl" id="pcLabel">Selling price</div>
@@ -756,6 +790,17 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
     <div class="plist" id="plist"></div>
   </section>
 
+  <!-- SUPPLIES -->
+  <section class="view" id="view-supplies" hidden>
+    <div class="toolbar">
+      <input class="in" id="supSearch" type="search" placeholder="Search supplies" aria-label="Search supplies">
+      <button class="btn primary" type="button" id="supNew" style="padding:11px 16px;font-size:15px">+ New supply</button>
+    </div>
+    <div class="seg" id="supCats" role="group" aria-label="Supply category" hidden></div>
+    <p class="hint num" id="supSum" style="margin:0 0 6px"></p>
+    <div class="plist" id="supList"></div>
+  </section>
+
   <!-- ORDERS -->
   <section class="view" id="view-orders" hidden>
     <div class="kpis num" id="okpis"></div>
@@ -764,6 +809,7 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
       <div class="card">
         <h2>Log an order</h2>
         <label class="f"><span>Product</span><select class="in" id="o_product"></select></label>
+        <label class="f" id="o_verBox" hidden><span>Version</span><select class="in" id="o_version"></select></label>
         <div class="row">
           <label class="f"><span>Qty</span><input class="in num" id="o_qty" inputmode="numeric" value="1"></label>
           <label class="f"><span>Unit price ($)</span><input class="in num" id="o_price" inputmode="decimal"></label>
@@ -1000,6 +1046,7 @@ const DEFAULT_SETTINGS = {
 const state = {
   settings: { ...DEFAULT_SETTINGS },
   products: new Map(),
+  supplies: new Map(),
   orders: [],
   currentId: null,
   draft: null,
@@ -1025,12 +1072,10 @@ function calc(p, s = state.settings) {
   const laserHr = num(s.laserRate) + num(s.laserWatts) / 1000 * num(s.kwh);
   const uvMachine = uv ? num(p.uvMinutes) / 60 * uvHr : 0;
   const laserMachine = laser ? num(p.laserMinutes) / 60 * laserHr : 0;
-  const waste = (blank + ink + uvMachine + laserMachine) * num(s.waste) / 100;   // failed prints: a share of what is lost when one goes wrong
-  const cost = blank + num(p.packaging) + num(p.overhead) + labor + ink + uvMachine + laserMachine + waste;
-  const pct = num(p.pct) / 100;
-  let base;
-  if (p.mode === "margin") base = pct < 1 ? cost / (1 - pct) : 0;
-  else base = cost * (1 + pct);
+  const supplies = suppliesCost(p);
+  const waste = (blank + supplies + ink + uvMachine + laserMachine) * num(s.waste) / 100;   // failed prints: a share of what is lost when one goes wrong
+  const cost = blank + supplies + num(p.packaging) + num(p.overhead) + labor + ink + uvMachine + laserMachine + waste;
+  const base = basePrice(p, cost, s);
   // A price typed by the seller replaces the calculated (and discounted) price.
   const manual = num(p.finalPrice) > 0;
   const list = manual ? num(p.finalPrice) : base;
@@ -1042,7 +1087,14 @@ function calc(p, s = state.settings) {
   const margin = sell > 0 ? profit / sell : 0;
   const markup = cost > 0 ? profit / cost : 0;
   const status = cost <= 0 ? "empty" : sell <= 0 ? "loss" : profit < -0.005 ? "loss" : margin * 100 < num(s.thin) ? "thin" : "ok";
-  return { blank, rate, labor, uv, laser, inkPerMl, inkFromPrinter, ink, uvHr, laserHr, uvMachine, laserMachine, waste, cost, base, manual, list, sell, fee, baseFee, baseProfit, feeOf, profit, margin, markup, status };
+  return { blank, supplies, rate, labor, uv, laser, inkPerMl, inkFromPrinter, ink, uvHr, laserHr, uvMachine, laserMachine, waste, cost, base, manual, list, sell, fee, baseFee, baseProfit, feeOf, profit, margin, markup, status };
+}
+// Price from the product's markup or target margin. The margin is what is left after costs AND Etsy fees.
+function basePrice(p, cost, s = state.settings) {
+  const pct = num(p.pct) / 100;
+  if (p.mode !== "margin") return cost * (1 + pct);
+  const e = etsyParts(p, s), k = 1 - pct - e.pct;
+  return cost > 0 && k > 0 ? (cost + e.fixed) / k : 0;
 }
 const charm = (x) => Math.max(0.99, Math.round(x + 0.01) - 0.01);
 // Etsy charges per unit sold: percentage fees, the payment fixed fee, and the listing fee (renewed on each sale).
@@ -1050,7 +1102,7 @@ const etsyFee = (price, s = state.settings) => price * (num(s.etsyTx) + num(s.et
 const statusPill = (st) => st === "empty" ? "" : st === "loss" ? '<span class="status loss">Loss</span>' : st === "thin" ? '<span class="status thin">Thin</span>' : '<span class="status ok">Profit OK</span>';
 
 function blankProduct() {
-  return { name: "", process: "uv", inkCost: "", inkMl: "0", uvMinutes: "0", laserMinutes: "0", packCost: "", packQty: "1", packaging: "0", overhead: "0", minutes: "0", laborRate: "", mode: "markup", pct: String(state.settings.markup), discount: "0", finalPrice: "", comps: "", etsy: true, variants: [], engraving: [] };
+  return { name: "", process: "uv", inkCost: "", inkMl: "0", uvMinutes: "0", laserMinutes: "0", packCost: "", packQty: "1", packaging: "0", overhead: "0", minutes: "0", laborRate: "", mode: "markup", pct: String(state.settings.markup), discount: "0", finalPrice: "", comps: "", etsy: true, variants: [], engraving: [], supplies: [] };
 }
 
 /* ---------- storage ---------- */
@@ -1062,6 +1114,7 @@ function persistLocal() {
   if (store) return;
   local.write("settings", state.settings);
   local.write("products", [...state.products.entries()]);
+  local.write("supplies", [...state.supplies.entries()]);
   local.write("orders", state.orders);
   local.write("expenses", home.expenses);
 }
@@ -1105,7 +1158,7 @@ let toastTimer;
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2200); }
 
 /* ---------- tabs ---------- */
-const VIEWS = ["home", "calc", "products", "orders", "messages", "settings"];
+const VIEWS = ["home", "calc", "products", "supplies", "orders", "messages", "settings"];
 function show(view) {
   VIEWS.forEach((v) => { $("view-" + v).hidden = v !== view; $("tab-" + v).setAttribute("aria-selected", v === view); });
   document.body.classList.toggle("calc-open", view === "calc");
@@ -1113,6 +1166,7 @@ function show(view) {
   try { localStorage.setItem("prajo:tab", view); } catch {}
   if (view === "home") renderHome();
   if (view === "products") renderProducts();
+  if (view === "supplies") renderSupplies();
   if (view === "orders") renderOrders();
   if (view === "settings") fillSettings();
   if (view === "messages") renderThreads();
@@ -1265,7 +1319,7 @@ async function syncStorePrices() {
     const pr = prices[l.pricing_id], upd = {};
     if (pr && pr.sell > 0 && Math.abs(pr.sell - Number(l.price)) > 0.004) upd.price = pr.sell;
     // Versions become the listing's add-ons, matched by order (first = base price) to the option group with the same number of choices.
-    if (pr && pr.versions && Array.isArray(l.variations)) {
+    if (pr && pr.versions && pr.versions.every((x) => x > 0) && Array.isArray(l.variations)) {
       const gi = l.variations.findIndex((g) => (g.values || []).length === pr.versions.length);
       if (gi >= 0) {
         const g = l.variations[gi], adds = {};
@@ -1351,6 +1405,7 @@ function writeInputs() {
   const pctEl = $("p_pct"); if (document.activeElement !== pctEl) pctEl.value = d.pct ?? "";
   setMode(d.mode, false);
   renderVariants();
+  renderSupLines();
 }
 function setMode(mode, convert) {
   const d = state.draft;
@@ -1358,7 +1413,7 @@ function setMode(mode, convert) {
     const r = calc({ ...d, discount: 0 });
     const cost = r.cost;
     if (cost > 0 && r.base > 0) {
-      const pct = mode === "margin" ? (1 - cost / r.base) * 100 : (r.base / cost - 1) * 100;
+      const pct = mode === "margin" ? r.baseProfit / r.base * 100 : (r.base / cost - 1) * 100;
       d.pct = String(Math.round(pct * 10) / 10);
       $("p_pct").value = d.pct;
     }
@@ -1376,14 +1431,17 @@ FIELDS.concat("pct").forEach((f) => {
 });
 $("pSelect").addEventListener("change", (e) => loadDraft(e.target.value));
 
-/* ---------- versions: one side / both sides, packs of 1, 2, 4. cost = (blank + ink + packaging + machine) × units + overhead + labor + extra ---------- */
+/* ---------- versions: one side / both sides, packs of 1, 2, 4. cost = the full unit cost (labor and overhead included) × units + extra ---------- */
 function variantCalc(d, v, r = calc(d)) {
-  const scal = r.blank + num(d.packaging) + r.ink + r.uvMachine + r.laserMachine + r.waste, flat = num(d.overhead) + r.labor;
-  const cost = scal * Math.max(1, num(v.qty, 1)) + flat + num(v.extra), pct = num(d.pct) / 100;
-  const base = d.mode === "margin" ? (pct < 1 ? cost / (1 - pct) : 0) : cost * (1 + pct), manual = num(v.price) > 0;
-  const sell = manual ? num(v.price) : base * (1 - num(d.discount) / 100), fee = d.etsy && sell > 0 ? etsyFee(sell) : 0;
-  return { cost, sell, profit: sell - cost - fee };
+  const cost = r.cost * Math.max(1, num(v.qty, 1)) + num(v.extra);
+  const base = basePrice(d, cost), manual = num(v.price) > 0, list = manual ? num(v.price) : base;
+  const sell = manual ? list : base * (1 - num(d.discount) / 100), fee = d.etsy && sell > 0 ? etsyFee(sell) : 0;
+  return { cost, base, manual, list, sell, profit: sell - cost - fee };
 }
+// The versions a customer can buy (named ones, as in the store), and the price and cost of the chosen one.
+const versionsOf = (p) => (p?.variants || []).filter((v) => String(v.name || "").trim());
+const pickCalc = (p, vi) => { const v = versionsOf(p)[vi]; return v ? variantCalc(p, v) : calc(p); };
+const itemName = (o) => (o.product || "Item") + (o.version ? " · " + o.version : "");
 function renderVariants() {
   const vs = state.draft.variants || [];
   $("varList").innerHTML = vs.map((v, i) => `<div class="stack" data-vi="${i}" style="border:1px solid var(--line);border-radius:12px;padding:10px">
@@ -1430,13 +1488,16 @@ function renderCalc() {
   $("laborHint").innerHTML = usingDefault
     ? `Using your default <b>${money(num(s.laborRate))}/hr</b> (${money(num(s.laborRate) / 60)}/min). Type a rate to override it for this product.`
     : `${money(r.rate)}/hr is <b>${money(r.rate / 60)} per minute</b>.`;
-  $("pctHint").innerHTML = d.mode === "margin"
-    ? `Price = cost ÷ (1 − margin). ${num(d.pct)}% margin is the same as <b>${(r.base > 0 && r.cost > 0 ? (r.base / r.cost - 1) * 100 : 0).toFixed(0)}% markup</b>.`
-    : `Price = cost × (1 + markup). ${num(d.pct)}% markup is the same as <b>${(r.base > 0 ? (1 - r.cost / r.base) * 100 : 0).toFixed(0)}% margin</b>.`;
-  if (d.mode === "margin" && d.etsy && r.sell > 0) $("pctHint").innerHTML += ` This is before Etsy fees. After them the margin is <b>${(r.margin * 100).toFixed(1)}%</b>.`;
+  const feeTxt = d.etsy ? " after Etsy fees" : "";
+  $("pctHint").innerHTML = d.mode !== "margin"
+    ? `Price = cost × (1 + markup). ${num(d.pct)}% markup is the same as <b>${(r.base > 0 ? r.baseProfit / r.base * 100 : 0).toFixed(1)}% margin</b>${feeTxt}.`
+    : r.cost > 0 && !(r.base > 0)
+      ? `<b class="bad">A ${num(d.pct)}% margin can't be reached${feeTxt}.</b> Enter a lower one.`
+      : `The price keeps ${num(d.pct)}% of the sale as profit${feeTxt}. That is the same as <b>${(r.base > 0 && r.cost > 0 ? (r.base / r.cost - 1) * 100 : 0).toFixed(0)}% markup</b>.`;
 
   $("breakdown").innerHTML = [
-    ["Blank", r.blank],
+    (r.blank > 0 || !supLines(d).length) && ["Blank", r.blank],
+    ...supLines(d).map((l) => [esc(supOf(l)?.name || l.name || "Supply"), supLineCost(l)]),
     r.uv && [r.inkFromPrinter ? "UV ink (from printer)" : `UV ink (${num(d.inkMl)} ml)`, r.ink],
     r.uv && [`UV printer (${num(d.uvMinutes)} min)`, r.uvMachine],
     r.laser && [`Laser (${num(d.laserMinutes)} min)`, r.laserMachine],
@@ -1456,7 +1517,7 @@ function renderCalc() {
   $("pcProfit").classList.toggle("bad", r.profit < 0);
   $("pcProfitLbl").textContent = etsyOn ? "Profit after Etsy" : "Profit / unit";
   $("priceCard").className = "tier " + (r.status === "loss" ? "loss" : "hero-tier");
-  const modeTxt = `${num(d.pct)}% ${d.mode === "margin" ? "margin" + (etsyOn ? " before fees" : "") : "markup"}`;
+  const modeTxt = `${num(d.pct)}% ${d.mode === "margin" ? "margin" + (etsyOn ? " after fees" : "") : "markup"}`;
   $("pcLabel").textContent = r.manual ? "Your price" : disc > 0 ? `Selling price · ${disc}% off` : `Selling price · ${modeTxt}`;
   $("pcFees").innerHTML = etsyOn
     ? `Etsy fees <b>${money(r.fee)}</b> (incl. ${money(num(s.etsyListing))} listing) · cost ${money(r.cost)}`
@@ -1503,6 +1564,7 @@ function renderCalc() {
   renderFree(d, r);
   renderMarket();
   updateVarNotes();
+  updateSupNotes();
   renderOverheadHint();
 }
 
@@ -1575,21 +1637,33 @@ function fillOrderSelect() {
   const sel = $("o_product"), keep = sel.value;
   sel.innerHTML = sortedProducts().map(([id, p]) => `<option value="${id}">${esc(p.name)}</option>`).join("") || `<option value="">Save a product first</option>`;
   if (keep && state.products.has(keep)) sel.value = keep;
+  fillOrderVersion();
 }
+function fillOrderVersion() {
+  const pid = $("o_product").value, vs = versionsOf(state.products.get(pid)), sel = $("o_version"), keep = sel.dataset.pid === pid ? sel.value : "";
+  sel.innerHTML = vs.map((v, i) => `<option value="${i}">${esc(v.name)}</option>`).join("");
+  sel.dataset.pid = pid;
+  if (keep && vs[+keep]) sel.value = keep;
+  $("o_verBox").hidden = !vs.length;
+}
+const orderPick = () => { const p = state.products.get($("o_product").value); return p ? pickCalc(p, +$("o_version").value) : null; };
 function orderPreview() {
   const p = state.products.get($("o_product").value);
   if (!p) { $("o_preview").textContent = ""; return; }
-  const r = calc(p), qty = num($("o_qty").value, 1), price = num($("o_price").value, r.sell);
-  $("o_preview").innerHTML = `Unit cost ${money(r.cost)} · order total <b>${money(price * qty)}</b> · profit <b class="${price - r.cost < 0 ? "bad" : "good"}">${money((price - r.cost) * qty)}</b>`;
+  const r = orderPick(), qty = num($("o_qty").value, 1), price = num($("o_price").value, r.sell);
+  const o = { buyer: $("o_buyer").value, qty }, total = price * qty, fees = total > 0 ? feesOf({ items: [o] }, total) : 0, prof = total - r.cost * qty - fees;
+  $("o_preview").innerHTML = `Unit cost ${money(r.cost)} · order total <b>${money(total)}</b> · ${channelOf(o) === "Etsy" ? `Etsy fees ${money(fees)}` : "no fees (for an Etsy sale, put Etsy in Buyer)"} · profit <b class="${prof < 0 ? "bad" : "good"}">${money(prof)}</b>`;
 }
-$("o_product").addEventListener("change", () => { const p = state.products.get($("o_product").value); if (p) $("o_price").value = calc(p).sell.toFixed(2); orderPreview(); });
-["o_qty", "o_price"].forEach((id) => $(id).addEventListener("input", orderPreview));
+const orderPrice = () => { const r = orderPick(); if (r) $("o_price").value = r.sell.toFixed(2); orderPreview(); };
+$("o_product").addEventListener("change", () => { fillOrderVersion(); orderPrice(); });
+$("o_version").addEventListener("change", orderPrice);
+["o_qty", "o_price", "o_buyer"].forEach((id) => $(id).addEventListener("input", orderPreview));
 $("o_add").onclick = async () => {
   const id = $("o_product").value, p = state.products.get(id);
   if (!p) { toast("Pick a product"); return; }
-  const r = calc(p);
+  const r = orderPick(), ver = versionsOf(p)[+$("o_version").value];
   try {
-    await addOrder({ date: $("o_date").value || today(), productId: id, product: p.name, qty: num($("o_qty").value, 1), buyer: $("o_buyer").value.trim(), stage: $("o_status").value, stageAt: Date.now(), history: [{ stage: $("o_status").value, at: Date.now() }], payment: $("o_pay").value, unitCost: +r.cost.toFixed(2), unitPrice: +num($("o_price").value, r.sell).toFixed(2) });
+    await addOrder({ date: $("o_date").value || today(), productId: id, product: p.name, ...(ver ? { version: ver.name.trim() } : {}), qty: num($("o_qty").value, 1), buyer: $("o_buyer").value.trim(), stage: $("o_status").value, stageAt: Date.now(), history: [{ stage: $("o_status").value, at: Date.now() }], payment: $("o_pay").value, unitCost: +r.cost.toFixed(2), unitPrice: +num($("o_price").value, r.sell).toFixed(2) });
     $("o_buyer").value = ""; $("o_qty").value = "1"; toast("Order added");
   } catch { toast("Could not add the order"); }
 };
@@ -1719,11 +1793,10 @@ function orderDetails(o, withItem = true) {
 function renderOrders() {
   fillOrderSelect();
   if (!$("o_date").value) $("o_date").value = today();
-  if (!$("o_price").value) { const p = state.products.get($("o_product").value); if (p) $("o_price").value = calc(p).sell.toFixed(2); }
+  if (!$("o_price").value) { const r = orderPick(); if (r) $("o_price").value = r.sell.toFixed(2); }
   orderPreview();
   const os = [...state.orders].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
-  const rev = os.reduce((t, o) => t + o.unitPrice * o.qty, 0);
-  const prof = os.reduce((t, o) => t + (o.unitPrice - o.unitCost) * o.qty, 0);
+  const sums = orderGroups().map(gStats), rev = sums.reduce((t, x) => t + x.rev, 0), prof = sums.reduce((t, x) => t + x.profit, 0);
   // One website checkout is saved as one row per item (ids "<session>-0", "-1", …); show it as one order.
   const groups = [];
   for (const o of os) {
@@ -1736,12 +1809,12 @@ function renderOrders() {
   const live = groups.map((g) => ({ ...g, t: timing(g.items[0]) }));
   const count = (f) => live.filter((g) => f === "overdue" ? g.t.overdue : g.t.st === f).length;
   const oq = ($("o_search").value || "").trim().toLowerCase();
-  const hay = (g) => g.items.map((x) => [x.product, x.buyer, x.orderNo, x.invoice, x.date, x.email, x.name].join(" ")).join(" ").toLowerCase();
+  const hay = (g) => g.items.map((x) => [x.product, x.version, x.buyer, x.orderNo, x.invoice, x.date, x.email, x.name].join(" ")).join(" ").toLowerCase();
   const shown = live.filter((g) => orderFilter === "all" || (orderFilter === "overdue" ? g.t.overdue : g.t.st === orderFilter)).filter((g) => !oq || hay(g).includes(oq))
     .sort((a, b) => (b.t.overdue - a.t.overdue) || ((a.t.st === "completed") - (b.t.st === "completed")));
   const chips = `<div class="ofilters" role="group" aria-label="Filter orders">${[["all", "All", live.length], ["overdue", "⚠ Overdue", count("overdue")], ...["new", "production", "ready", "shipped", "completed"].map((x) => [x, stageLabel(x, {}), count(x)])]
     .map(([v, l, n]) => `<button type="button" data-of="${v}" aria-pressed="${orderFilter === v}"${v === "overdue" && n ? ' class="hot"' : ""}>${l} <span>${n}</span></button>`).join("")}</div>`;
-  const line = (o) => `<div class="hint num" style="margin:0">${o.qty} × ${money(o.unitPrice)} · cost ${money(o.unitCost)} each · profit <b class="${o.unitPrice - o.unitCost < 0 ? "bad" : "good"}">${money((o.unitPrice - o.unitCost) * o.qty)}</b></div>`;
+  const line = (o, items) => { const pr = lineProfit(items, o); return `<div class="hint num" style="margin:0">${o.qty} × ${money(o.unitPrice)} · cost ${money(o.unitCost)} each · profit${pr.fee > 0 ? " after fees" : ""} <b class="${pr.profit < 0 ? "bad" : "good"}">${money(pr.profit)}</b></div>`; };
   $("olist").innerHTML = !groups.length ? "" : chips + (shown.length ? "" : `<div class="empty"><b>Nothing here</b>${oq ? "No orders match your search." : "No orders in this stage right now."}</div>`) + shown.slice(0, orderLimitFor(shown)).map(({ key, items, t }) => {
     const o = items[0], ids = items.map((x) => x.id).join(","), multi = items.length > 1;
     const total = items.reduce((t, x) => t + x.unitPrice * x.qty, 0);
@@ -1753,12 +1826,12 @@ function renderOrders() {
         <span class="pay ${paymentOf(o) === "Refunded" ? "refunded" : o.refundedAmount ? "part" : paymentOf(o) === "Paid" ? "ok" : ""}">${paymentOf(o) === "Refunded" ? `↩ Refunded${o.refundedAmount ? ` ${money(o.refundedAmount)}` : ""}` : o.refundedAmount ? `↩ ${money(o.refundedAmount)} refunded` : esc(paymentOf(o))}</span></div>
       ${o.source === "store" && o.payVia && paymentOf(o) === "Unpaid" ? `<div class="odet" style="border:1px dashed var(--gold);border-radius:12px;padding:10px 12px"><b>⏳ Waiting for a bank transfer${o.orderTotal ? ` of ${money(o.orderTotal)}` : ""}</b><div class="hint" style="margin:4px 0 4px">${o.payApp || o.payFrom ? `They said they'll pay with <b>${esc(o.payApp || "?")}</b> from <b>${esc(o.payFrom || "?")}</b>.` : "Look in Zelle, Venmo, Cash App or Apple Cash."} Payment note should say <b>#${esc(o.orderNo)}</b>; if they forgot it, match the amount and that name.</div><div class="hint" style="margin:0 0 8px">${(() => { const d = Math.floor((Date.now() - (o.createdAt || Date.now())) / 86400000); return d >= 1 ? `⚠ Waiting ${d} day${d > 1 ? "s" : ""}. Consider messaging ${esc(o.buyer || "the customer")}.` : "Placed today."; })()} When the money arrives, tap Mark paid: stock goes down and the print files reach your Telegram.</div><button class="btn primary" type="button" data-markpaid="${esc(String(o.orderNo))}">✔ Mark paid</button></div>` : ""}
       <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-        <div style="min-width:0"><b style="overflow-wrap:anywhere">${multi ? `${items.length} items` : esc(o.product)}</b><div class="hint" style="margin:2px 0 0">${o.source === "store" ? `<b class="ono">#${esc(o.orderNo || key.slice(-6).toUpperCase())}</b> · ` : ""}${esc(o.date)}${o.buyer ? " · " + esc(o.buyer) : ""}${o.invoice ? " · " + esc(o.invoice) : ""}</div></div>
+        <div style="min-width:0"><b style="overflow-wrap:anywhere">${multi ? `${items.length} items` : esc(itemName(o))}</b><div class="hint" style="margin:2px 0 0">${o.source === "store" ? `<b class="ono">#${esc(o.orderNo || key.slice(-6).toUpperCase())}</b> · ` : ""}${esc(o.date)}${o.buyer ? " · " + esc(o.buyer) : ""}${o.invoice ? " · " + esc(o.invoice) : ""}</div></div>
         <b class="num" style="font-family:var(--f-display);font-size:18px">${money(total)}</b>
       </div>
       ${multi ? `${orderDetails(o, false)}
-      ${items.map((x) => `<div class="oitem"><b>${esc(x.product)}</b>${itemDetails(x)}${line(x)}</div>`).join("")}` : `${orderDetails(o)}
-      ${line(o)}`}
+      ${items.map((x) => `<div class="oitem"><b>${esc(itemName(x))}</b>${itemDetails(x)}${line(x, items)}</div>`).join("")}` : `${orderDetails(o)}
+      ${line(o, items)}`}
       ${multi && o.orderTotal ? `<div class="hint num" style="margin:0">Customer paid ${money(o.orderTotal)} incl. shipping and tax</div>` : ""}
       ${(() => {   // a dated and timed log: order placed, each stage, payment and refunds
         const when = (t) => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -1834,8 +1907,8 @@ $("s_tiers").addEventListener("click", (e) => {
 
 /* ---------- invoice ---------- */
 const inv = { lines: [] };
-function priceOptions(p) {
-  const r = calc(p), opts = r.manual ? [["Your price", r.sell], ["Calculated", r.base]] : [["Base", r.base]];
+function priceOptions(p, vi) {
+  const r = pickCalc(p, vi), opts = r.manual ? [["Your price", r.sell], ["Calculated", r.base]] : [["Base", r.base]];
   if (!r.manual && num(p.discount) > 0) opts.push([num(p.discount) + "% off", r.sell]);
   opts.push(["Charm", charm(r.base)]);
   (state.settings.tiers || []).filter((t) => num(t.pct) > 0).forEach((t) => opts.push([`Bulk ${num(t.qty)}+`, r.list * (1 - num(t.pct) / 100)]));
@@ -1857,16 +1930,22 @@ function openInvoice() {
 }
 function addLine(pid, qty) {
   const p = state.products.get(pid); if (!p) return;
-  const opts = priceOptions(p), pick = num(p.discount) > 0 ? 1 : 0;
-  inv.lines.push({ pid, qty: qty ?? 1, opt: pick, price: opts[pick][1], desc: p.name });
+  const l = { pid, qty: qty ?? 1 }; setLine(l, versionsOf(p).length ? 0 : null); inv.lines.push(l);
+}
+// Point an invoice line at a version (or the plain product) and its usual price.
+function setLine(l, ver) {
+  const p = state.products.get(l.pid), v = versionsOf(p)[ver], r = pickCalc(p, ver), opts = priceOptions(p, ver);
+  l.ver = v ? ver : null; l.desc = itemName({ product: p.name, version: v && v.name.trim() });
+  l.opt = !r.manual && num(p.discount) > 0 ? 1 : 0; l.price = opts[l.opt][1];
 }
 function renderInvoice() {
   const prods = sortedProducts();
   $("i_lines").innerHTML = inv.lines.map((l, i) => {
-    const p = state.products.get(l.pid), opts = p ? priceOptions(p) : [];
+    const p = state.products.get(l.pid), opts = p ? priceOptions(p, l.ver) : [], vs = versionsOf(p);
     return `<div class="line-item" data-i="${i}">
       <label class="f"><span>Product</span><select class="in" id="il_p_${i}" data-k="pid">${prods.map(([id, x]) => `<option value="${id}"${id === l.pid ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
       <label class="f"><span>Qty</span><input class="in num" id="il_q_${i}" data-k="qty" value="${l.qty}" inputmode="numeric"></label>
+      ${vs.length ? `<label class="f" style="grid-column:1/-1"><span>Version</span><select class="in" data-k="ver">${vs.map((v, j) => `<option value="${j}"${j === l.ver ? " selected" : ""}>${esc(v.name)}</option>`).join("")}</select></label>` : ""}
       <div class="price-opt">${opts.map(([lab, v], j) => `<button type="button" class="opt num" data-opt="${j}" aria-pressed="${j === l.opt}">${esc(lab)} · ${money(v)}</button>`).join("")}</div>
       ${inv.lines.length > 1 ? `<button type="button" class="rm" data-rmline="${i}">Remove line</button>` : ""}
     </div>`;
@@ -1887,9 +1966,10 @@ function renderInvTable() {
     <tr class="total"><td colspan="3">Total</td><td>${money(total)}</td></tr></tbody>`;
 }
 $("i_lines").addEventListener("change", (e) => {
-  const box = e.target.closest(".line-item"); if (!box || e.target.dataset.k !== "pid") return;
-  const l = inv.lines[+box.dataset.i], p = state.products.get(e.target.value);
-  const opts = priceOptions(p); l.pid = e.target.value; l.desc = p.name; l.opt = 0; l.price = opts[0][1];
+  const box = e.target.closest(".line-item"); if (!box || !["pid", "ver"].includes(e.target.dataset.k)) return;
+  const l = inv.lines[+box.dataset.i];
+  if (e.target.dataset.k === "pid") { l.pid = e.target.value; setLine(l, versionsOf(state.products.get(l.pid)).length ? 0 : null); }
+  else setLine(l, +e.target.value);
   renderInvoice();
 });
 $("i_lines").addEventListener("input", (e) => {
@@ -1899,7 +1979,7 @@ $("i_lines").addEventListener("input", (e) => {
 $("i_lines").addEventListener("click", (e) => {
   const box = e.target.closest(".line-item"); if (!box) return;
   const l = inv.lines[+box.dataset.i];
-  if (e.target.dataset.opt != null) { l.opt = +e.target.dataset.opt; l.price = priceOptions(state.products.get(l.pid))[l.opt][1]; renderInvoice(); }
+  if (e.target.dataset.opt != null) { l.opt = +e.target.dataset.opt; l.price = priceOptions(state.products.get(l.pid), l.ver)[l.opt][1]; renderInvoice(); }
   if (e.target.dataset.rmline != null) { inv.lines.splice(+e.target.dataset.rmline, 1); renderInvoice(); }
 });
 $("i_addLine").onclick = () => { const f = sortedProducts()[0]; if (f) { addLine(f[0]); renderInvoice(); } };
@@ -1917,8 +1997,8 @@ $("i_log").onclick = async () => {
   if (!inv.lines.length) return;
   try {
     for (const l of inv.lines) {
-      const p = state.products.get(l.pid);
-      await addOrder({ date: $("i_date").value || today(), productId: l.pid, product: l.desc, qty: l.qty, buyer: $("i_to").value.trim(), status: "New", unitCost: +calc(p).cost.toFixed(2), unitPrice: l.price, invoice: $("i_no").value });
+      const p = state.products.get(l.pid), v = versionsOf(p)[l.ver];
+      await addOrder({ date: $("i_date").value || today(), productId: l.pid, product: p.name, ...(v ? { version: v.name.trim() } : {}), qty: l.qty, buyer: $("i_to").value.trim(), status: "New", unitCost: +pickCalc(p, l.ver).cost.toFixed(2), unitPrice: l.price, invoice: $("i_no").value });
     }
     toast(inv.lines.length > 1 ? `Logged ${inv.lines.length} orders` : "Logged as an order");
   } catch { toast("Could not log the order"); }
@@ -2037,9 +2117,8 @@ const charmUp = (x) => Math.ceil(x + 0.01) - 0.01;     // smallest .99 price at 
 const searchTerm = (d) => (d.name || "").trim() + (/custom|personali[sz]|engrav|monogram/i.test(d.name || "") ? "" : " personalized");
 // Lowest price that still leaves the "thin profit" margin after Etsy fees.
 function healthyMin(d, r, s = state.settings) {
-  const pct = (d.etsy ? (num(s.etsyTx) + num(s.etsyPay)) / 100 : 0) + num(s.thin) / 100;
-  const fixed = d.etsy ? num(s.etsyFixed) + num(s.etsyListing) : 0;
-  return pct < 1 ? (r.cost + fixed) / (1 - pct) : 0;
+  const e = etsyParts(d, s), k = 1 - e.pct - num(s.thin) / 100;
+  return k > 0 ? (r.cost + e.fixed) / k : 0;
 }
 function claudePrompt(d, r, s = state.settings) {
   return [
@@ -2049,7 +2128,7 @@ function claudePrompt(d, r, s = state.settings) {
     PROC_LABEL[d.process] ? `Made with: ${PROC_LABEL[d.process]}` : null,
     `My true cost per unit: ${money(r.cost)} ${cur(s)}`,
     r.sell > 0 ? `My current price: ${money(r.sell)} ${cur(s)}` : null,
-    d.etsy ? `Etsy fees per sale: ${num(s.etsyTx) + num(s.etsyPay)}% + ${money(num(s.etsyFixed) + num(s.etsyListing))}` : null,
+    d.etsy ? `Etsy fees per sale: ${num(s.etsyTx) + num(s.etsyPay) + num(s.etsyAds)}% + ${money(num(s.etsyFixed) + num(s.etsyListing))}` : null,
     "",
     "Please give me:",
     `1. 4–6 comparable listings with their prices (in ${cur(s)}) and links`,
@@ -2224,7 +2303,7 @@ const channelOf = (o) => o.source === "store" ? "Website" : /etsy/i.test(o.buyer
    Refunds do not give the fees back (the safe assumption). The rates come from Settings. */
 function feesOf(g, rev) {
   const S = state.settings, o = g.items[0], ch = channelOf(o);
-  if (ch === "Etsy") return rev * (num(S.etsyTx) + num(S.etsyPay) + num(S.etsyAds)) / 100 + num(S.etsyFixed) + num(S.etsyListing) * g.items.length;
+  if (ch === "Etsy") return rev * (num(S.etsyTx) + num(S.etsyPay) + num(S.etsyAds)) / 100 + num(S.etsyFixed) + num(S.etsyListing) * g.items.reduce((t, x) => t + num(x.qty), 0);   // the listing fee renews for every unit sold
   if (ch === "Website") { const paid = num(o.orderTotal) > 0 ? num(o.orderTotal) : rev; return paid * num(S.stripePct) / 100 + num(S.stripeFixed); }
   return 0;
 }
@@ -2241,8 +2320,16 @@ function gStats(g) {
   const fees = gross > 0 ? feesOf(g, rev) : 0;
   return { ...base, rev, cost, fees, profit: rev - cost - fees, pending: 0, counted: true, refunded, noCost: cost <= 0 && gross > 0 };
 }
+// One line's share of its order's revenue, fees and profit. An unpaid order shows what it will earn once paid.
+function lineProfit(items, o) {
+  const s = gStats({ items }), gross = num(o.unitPrice) * num(o.qty), share = s.gross > 0 ? gross / s.gross : 0;
+  const rev = s.counted ? s.rev : s.gross, fees = s.counted ? s.fees : s.gross > 0 ? feesOf({ items }, rev) : 0;
+  return { fee: fees * share, profit: (rev - fees) * share - num(o.unitCost) * num(o.qty) };
+}
+// These are already inside every product's cost, so net profit must not subtract them again.
+const IN_COST = ["Blanks & supplies", "Ink & consumables"];
 function aggregate(from, to) {
-  const A = { orders: 0, rev: 0, cost: 0, fees: 0, noCost: 0, profit: 0, units: 0, exp: 0, pending: 0, byProd: new Map(), byChan: new Map() };
+  const A = { orders: 0, rev: 0, cost: 0, fees: 0, noCost: 0, profit: 0, units: 0, exp: 0, mat: 0, other: 0, pending: 0, byProd: new Map(), byChan: new Map() };
   for (const g of orderGroups()) {
     const s = gStats(g);
     if (!s.date || s.date < from || s.date > to) continue;
@@ -2259,8 +2346,8 @@ function aggregate(from, to) {
     const ch = channelOf(s.o), c = A.byChan.get(ch) || { name: ch, orders: 0, rev: 0, profit: 0 };
     c.orders++; c.rev += s.rev; c.profit += s.profit; A.byChan.set(ch, c);
   }
-  for (const e of home.expenses) if (e.date >= from && e.date <= to) A.exp += num(e.amount);
-  A.net = A.profit - A.exp;
+  for (const e of home.expenses) if (e.date >= from && e.date <= to) { A.exp += num(e.amount); A[IN_COST.includes(e.category) ? "mat" : "other"] += num(e.amount); }
+  A.net = A.profit - A.other;   // A.exp is everything spent; A.mat is already in product costs
   return A;
 }
 
@@ -2356,6 +2443,7 @@ function renderHome() {
       k("margin", "Profit margin", A.rev > 0 ? pct1(marginNow) : "–", A.rev > 0 && marginNow * 100 < num(state.settings.thin) ? "bad" : "", deltaHtml(marginNow, marginPrev));
     const notes = [];
     if (A.fees > 0) notes.push(`Profit is after about ${money(A.fees)} of Etsy and card fees (estimated from your rates in Settings).`);
+    if (A.mat > 0) notes.push(`Net profit leaves out ${money(A.mat)} of blanks, supplies and ink from Expenses, because product costs already include them.`);
     if (A.noCost > 0) notes.push(`${A.noCost} order${A.noCost === 1 ? " has" : "s have"} no cost recorded, so ${A.noCost === 1 ? "its" : "their"} profit is overstated.`);
     if (A.pending > 0) notes.push(`${money(A.pending)} is waiting for payment and is not counted yet.`);
     $("hPending").hidden = !notes.length;
@@ -2379,9 +2467,9 @@ function renderHome() {
     let y = +t.slice(0, 4), m = +t.slice(5, 7);
     for (let i = 0; i < 12; i++) { months.unshift(y + "-" + String(m).padStart(2, "0")); if (--m < 1) { m = 12; y--; } }
     const rows = months.map((mk) => ({ mk, a: aggregate(mk + "-01", mk + "-31") }));
-    const tot = rows.reduce((t2, x) => ({ orders: t2.orders + x.a.orders, rev: t2.rev + x.a.rev, cost: t2.cost + x.a.cost, fees: t2.fees + x.a.fees, profit: t2.profit + x.a.profit, exp: t2.exp + x.a.exp, net: t2.net + x.a.net }), { orders: 0, rev: 0, cost: 0, fees: 0, profit: 0, exp: 0, net: 0 });
-    const tr = (label, a, strong) => `<tr${strong ? ' class="tot"' : ""}><td>${label}</td><td>${a.orders}</td><td>${money(a.rev)}</td><td>${money(a.cost)}</td><td>${money(a.fees)}</td><td>${money(a.profit)}</td><td>${money(a.exp)}</td><td class="${a.net < 0 ? "bad" : ""}">${money(a.net)}</td><td>${a.rev > 0 ? pct1(a.net / a.rev) : "–"}</td></tr>`;
-    $("hPnl").innerHTML = `<table class="rep"><thead><tr><th scope="col">Month</th><th scope="col">Orders</th><th scope="col">Revenue</th><th scope="col">Costs</th><th scope="col">Fees</th><th scope="col">Gross profit</th><th scope="col">Expenses</th><th scope="col">Net profit</th><th scope="col">Net margin</th></tr></thead><tbody>${rows.map((x) => tr(monLabel(x.mk), x.a)).join("")}</tbody><tfoot>${tr("Last 12 months", tot, true)}</tfoot></table>`;
+    const tot = rows.reduce((t2, x) => ({ orders: t2.orders + x.a.orders, rev: t2.rev + x.a.rev, cost: t2.cost + x.a.cost, fees: t2.fees + x.a.fees, profit: t2.profit + x.a.profit, other: t2.other + x.a.other, net: t2.net + x.a.net }), { orders: 0, rev: 0, cost: 0, fees: 0, profit: 0, other: 0, net: 0 });
+    const tr = (label, a, strong) => `<tr${strong ? ' class="tot"' : ""}><td>${label}</td><td>${a.orders}</td><td>${money(a.rev)}</td><td>${money(a.cost)}</td><td>${money(a.fees)}</td><td>${money(a.profit)}</td><td>${money(a.other)}</td><td class="${a.net < 0 ? "bad" : ""}">${money(a.net)}</td><td>${a.rev > 0 ? pct1(a.net / a.rev) : "–"}</td></tr>`;
+    $("hPnl").innerHTML = `<table class="rep"><thead><tr><th scope="col">Month</th><th scope="col">Orders</th><th scope="col">Revenue</th><th scope="col">Costs</th><th scope="col">Fees</th><th scope="col">Gross profit</th><th scope="col">Other expenses</th><th scope="col">Net profit</th><th scope="col">Net margin</th></tr></thead><tbody>${rows.map((x) => tr(monLabel(x.mk), x.a)).join("")}</tbody><tfoot>${tr("Last 12 months", tot, true)}</tfoot></table>`;
     const pr = [...A.byProd.values()].sort((a, b) => b.profit - a.profit);
     $("hProd").innerHTML = pr.length ? `<table class="rep"><thead><tr><th scope="col">Product</th><th scope="col">Sold</th><th scope="col">Revenue</th><th scope="col">Profit</th><th scope="col">Margin</th></tr></thead><tbody>${pr.map((p) => `<tr><td>${esc(p.name)}</td><td>${p.units}</td><td>${money(p.rev)}</td><td class="${p.profit < 0 ? "bad" : ""}">${money(p.profit)}</td><td>${p.rev > 0 ? pct1(p.profit / p.rev) : "–"}</td></tr>`).join("")}</tbody></table>` : `<div class="empty"><b>No sales in this period</b>Pick a longer period above.</div>`;
     $("hProdPeriod").textContent = HOME_PERIODS.find((x) => x[0] === home.period)[1].toLowerCase();
@@ -2425,7 +2513,7 @@ function exportOrders() {
   const r = homeRange(), rows = [];
   for (const g of orderGroups()) {
     const s = gStats(g); if (!s.date || s.date < r.from || s.date > r.to) continue;
-    g.items.forEach((x) => rows.push([x.orderNo || String(x.id).slice(-6).toUpperCase(), x.date, channelOf(x), x.product, x.qty, c2(x.unitPrice), c2(x.unitCost), c2(num(x.unitPrice) * num(x.qty)), c2(num(x.unitCost) * num(x.qty)), c2(s.gross > 0 ? s.fees * (num(x.unitPrice) * num(x.qty)) / s.gross : 0), c2((num(x.unitPrice) - num(x.unitCost)) * num(x.qty) - (s.gross > 0 ? s.fees * (num(x.unitPrice) * num(x.qty)) / s.gross : 0)), paymentOf(x), stageOf(x), x.buyer || "", x.orderTotal ? c2(x.orderTotal) : "", x.refundedAmount ? c2(x.refundedAmount) : ""]));
+    g.items.forEach((x) => rows.push([x.orderNo || String(x.id).slice(-6).toUpperCase(), x.date, channelOf(x), itemName(x), x.qty, c2(x.unitPrice), c2(x.unitCost), c2(num(x.unitPrice) * num(x.qty)), c2(num(x.unitCost) * num(x.qty)), c2(s.gross > 0 ? s.fees * (num(x.unitPrice) * num(x.qty)) / s.gross : 0), c2((num(x.unitPrice) - num(x.unitCost)) * num(x.qty) - (s.gross > 0 ? s.fees * (num(x.unitPrice) * num(x.qty)) / s.gross : 0)), paymentOf(x), stageOf(x), x.buyer || "", x.orderTotal ? c2(x.orderTotal) : "", x.refundedAmount ? c2(x.refundedAmount) : ""]));
   }
   rows.sort((a, b) => String(a[1]).localeCompare(String(b[1])));
   downloadCsv("orders", csvOf(["Order", "Date", "Channel", "Product", "Qty", "Unit price", "Unit cost", "Revenue", "Cost", "Est. fees", "Profit after fees", "Payment", "Stage", "Buyer", "Customer paid (incl. shipping/tax)", "Refunded"], rows));
@@ -2442,11 +2530,11 @@ function exportProducts() {
 function exportPnl() {
   const t = today(); let y = +t.slice(0, 4), m = +t.slice(5, 7); const months = [];
   for (let i = 0; i < 12; i++) { months.unshift(y + "-" + String(m).padStart(2, "0")); if (--m < 1) { m = 12; y--; } }
-  const rows = months.map((mk) => { const a = aggregate(mk + "-01", mk + "-31"); return [mk, a.orders, c2(a.rev), c2(a.cost), c2(a.fees), c2(a.profit), c2(a.exp), c2(a.net), a.rev > 0 ? (a.net / a.rev * 100).toFixed(1) + "%" : ""]; });
-  downloadCsv("profit-and-loss", csvOf(["Month", "Orders", "Revenue", "Costs", "Est. fees", "Gross profit", "Expenses", "Net profit", "Net margin"], rows));
+  const rows = months.map((mk) => { const a = aggregate(mk + "-01", mk + "-31"); return [mk, a.orders, c2(a.rev), c2(a.cost), c2(a.fees), c2(a.profit), c2(a.other), c2(a.net), a.rev > 0 ? (a.net / a.rev * 100).toFixed(1) + "%" : ""]; });
+  downloadCsv("profit-and-loss", csvOf(["Month", "Orders", "Revenue", "Costs", "Est. fees", "Gross profit", "Other expenses", "Net profit", "Net margin"], rows));
 }
 function makeBackup() {
-  return { kind: "prajo-backup", version: 1, exportedAt: new Date().toISOString(), settings: state.settings, products: [...state.products.entries()], orders: state.orders, expenses: home.expenses };
+  return { kind: "prajo-backup", version: 1, exportedAt: new Date().toISOString(), settings: state.settings, products: [...state.products.entries()], supplies: [...state.supplies.entries()], orders: state.orders, expenses: home.expenses };
 }
 async function downloadBackup() {
   const ok = await saveFile(new Blob([JSON.stringify(makeBackup())], { type: "application/json" }), "prajo-backup-" + today() + ".json", "application/json");
@@ -2458,18 +2546,21 @@ function checkBackup(j) {
   const prods = j.products.filter((p) => Array.isArray(p) && okId(p[0]) && p[1] && typeof p[1] === "object").slice(0, 5000);
   const orders = j.orders.filter((o) => o && typeof o === "object" && okId(o.id)).slice(0, 50000);
   const expenses = (Array.isArray(j.expenses) ? j.expenses : []).filter((o) => o && typeof o === "object" && okId(o.id)).slice(0, 50000);
+  const supplies = (Array.isArray(j.supplies) ? j.supplies : []).filter((p) => Array.isArray(p) && okId(p[0]) && p[1] && typeof p[1] === "object").slice(0, 5000);
   const settings = j.settings && typeof j.settings === "object" ? j.settings : null;
-  return { prods, orders, expenses, settings };
+  return { prods, supplies, orders, expenses, settings };
 }
 async function applyBackup(b) {
   const strip = (o) => { const { id, ...rest } = o; return rest; };
   if (store) {
     if (b.settings) await store.doc("app/settings").set({ ...DEFAULT_SETTINGS, ...b.settings });
+    for (const [id, x] of b.supplies) await store.collection("supplies").doc(id).set(x);
     for (const [id, p] of b.prods) await store.collection("products").doc(id).set(p);
     for (const o of b.orders) await store.collection("orders").doc(o.id).set(strip(o));
     for (const x of b.expenses) await store.collection("expenses").doc(x.id).set(strip(x));
   } else {
     if (b.settings) state.settings = { ...DEFAULT_SETTINGS, ...b.settings };
+    b.supplies.forEach(([id, x]) => state.supplies.set(id, x));
     b.prods.forEach(([id, p]) => state.products.set(id, p));
     const byId = new Map(state.orders.map((o) => [o.id, o])); b.orders.forEach((o) => byId.set(o.id, o)); state.orders = [...byId.values()];
     const ex = new Map(home.expenses.map((o) => [o.id, o])); b.expenses.forEach((o) => ex.set(o.id, o)); home.expenses = [...ex.values()];
@@ -2522,7 +2613,7 @@ $("bk_pick").addEventListener("change", async () => {
     if (f.size > 25 * 1024 * 1024) throw new Error("That file is too large to be a backup.");
     const b = checkBackup(JSON.parse(await f.text()));
     home.restore = b;
-    $("bk_sum").textContent = `Found ${b.prods.length} products, ${b.orders.length} order rows and ${b.expenses.length} expenses${b.settings ? ", plus your settings" : ""}. Restoring adds them and replaces any record with the same ID. Nothing is deleted.`;
+    $("bk_sum").textContent = `Found ${b.prods.length} products, ${b.supplies.length} supplies, ${b.orders.length} order rows and ${b.expenses.length} expenses${b.settings ? ", plus your settings" : ""}. Restoring adds them and replaces any record with the same ID. Nothing is deleted.`;
     $("bk_review").hidden = false;
   } catch (e) { toast(e.message || "Could not read that file"); }
 });
@@ -2539,13 +2630,8 @@ function renderOverheadHint() {
   const el = $("ovHint"); if (!el) return;
   const g = overheadSuggestion();
   el.hidden = !g;
-  if (g) el.innerHTML = `From your logged expenses: about <b>${money(g.per)}</b> per item sold (${money(g.exp)} of software, marketing, equipment and other costs over ${g.units} items in the last 90 days). <button class="btn ghost" type="button" id="ovUse" style="min-height:36px;padding:4px 12px">Use ${money(g.per)}</button>`;
+  if (g) el.innerHTML = `Your other expenses (software, marketing, equipment) come to about <b>${money(g.per)}</b> per item sold over the last 90 days. Net profit already subtracts them, so don't add them here. Just make sure your profit per item is higher than that.`;
 }
-document.addEventListener("click", (e) => {
-  if (!e.target.closest("#ovUse")) return;
-  const g = overheadSuggestion(); if (!g || !state.draft) return;
-  state.draft.overhead = g.per.toFixed(2); markDirty(); writeInputs(); renderCalc(); toast("Overhead set. Tap Save to keep it");
-});
 
 /* ---------- drill-downs: every Home number opens its breakdown ---------- */
 const PERIOD_NAME = { "7d": "Last 7 days", "30d": "Last 30 days", "90d": "Last 90 days", ytd: "This year", all: "All time" };
@@ -2638,9 +2724,9 @@ function renderDrill() {
       for (let i = 0; i < 6; i++) { months.push(y + "-" + String(m).padStart(2, "0")); if (--m < 1) { m = 12; y--; } }
       const mrows = months.map((mk) => ({ mk, a: aggregate(mk + "-01", mk + "-31") }));
       body = big(money(A.net), A.net < 0 ? "bad" : "good") + cmpLine(A.net, P && P.net) +
-        sect("How it adds up", wfRow("Revenue", money(A.rev)) + wfRow("Product costs", "-" + money(A.cost)) + wfRow("Estimated fees", "-" + money(A.fees)) + wfRow("Profit", money(A.profit), A.profit < 0 ? "bad" : "", true) + wfRow("Expenses", "-" + money(A.exp)) + wfRow("Net profit", money(A.net), A.net < 0 ? "bad" : "good", true) +
-          `<p class="hint" style="margin:8px 0 0">${A.net < 0 && margin > 0 ? `At your current ${pct1(margin)} margin you need about <b>${money(-A.net / margin)}</b> more in sales to cover your expenses.` : A.net >= 0 && A.rev > 0 ? `You kept ${pct1(A.net / A.rev)} of every sales dollar after all costs.` : ""}</p>`) +
-        sect("Last 6 months", `<div class="dlist">${mrows.map((x) => `<div class="drow static"><span class="d1"><b>${monLabel(x.mk)}</b><small>${x.a.orders} order${x.a.orders === 1 ? "" : "s"} · ${money(x.a.rev)} sales · ${money(x.a.exp)} expenses</small></span><span class="d2 num"><b class="${x.a.net < 0 ? "bad" : "good"}">${money(x.a.net)}</b></span></div>`).join("")}</div>`) +
+        sect("How it adds up", wfRow("Revenue", money(A.rev)) + wfRow("Product costs", "-" + money(A.cost)) + wfRow("Estimated fees", "-" + money(A.fees)) + wfRow("Profit", money(A.profit), A.profit < 0 ? "bad" : "", true) + wfRow("Other expenses", "-" + money(A.other)) + wfRow("Net profit", money(A.net), A.net < 0 ? "bad" : "good", true) +
+          `<p class="hint" style="margin:8px 0 0">${A.net < 0 && margin > 0 ? `At your current ${pct1(margin)} margin you need about <b>${money(-A.net / margin)}</b> more in sales to cover your expenses.` : A.net >= 0 && A.rev > 0 ? `You kept ${pct1(A.net / A.rev)} of every sales dollar after all costs.` : ""}${A.mat > 0 ? ` ${money(A.mat)} of blanks, supplies and ink is not subtracted here, because product costs already include it.` : ""}</p>`) +
+        sect("Last 6 months", `<div class="dlist">${mrows.map((x) => `<div class="drow static"><span class="d1"><b>${monLabel(x.mk)}</b><small>${x.a.orders} order${x.a.orders === 1 ? "" : "s"} · ${money(x.a.rev)} sales · ${money(x.a.other)} other expenses</small></span><span class="d2 num"><b class="${x.a.net < 0 ? "bad" : "good"}">${money(x.a.net)}</b></span></div>`).join("")}</div>`) +
         `<button class="btn" type="button" data-goreports="1">Open the full monthly report</button>`;
       break;
     }
@@ -2757,6 +2843,191 @@ function renderThemes() {
 document.addEventListener("click", (e) => { const b = e.target.closest("#themeBox [data-theme]"); if (b) applyTheme(b.dataset.theme, true); });
 applyTheme(currentTheme(), false);
 
+/* ---------- supplies: everything bought to make products, with a true cost per unit that product costs link to ----------
+   A supply is one record in the "supplies" collection. A product keeps lines { id, qty, per, name, unit, cost }:
+   qty of the supply makes `per` items. name/unit/cost are a copy, used only if the supply is not loaded or was removed. */
+const SUP_CATS = ["Blanks", "Film & transfer", "Ink", "Prep & cleaning", "Packaging", "Maintenance", "Other"];
+const supFilter = { cat: "all" };
+let supEdit = null, supReturn = null, supFocus = null;
+const moneyU = (n) => { const a = Math.abs(n || 0); return a > 0 && a < 1 ? "$" + a.toFixed(a < 0.1 ? 4 : 3) : money(n); };
+const perWord = (n) => (n || "unit").replace(/^(pieces|sheets|wipes|rolls|sets|bags|boxes)$/i, (w) => w === "boxes" ? "box" : w.slice(0, -1));
+const supTotal = (x) => num(x.price) * (1 + num(x.tax) / 100) + num(x.ship);
+const supUnitCost = (x) => num(x.packQty) > 0 ? supTotal(x) / num(x.packQty) : 0;
+const supOf = (l) => state.supplies.get(l.id);
+const supLineUnit = (l) => { const x = supOf(l); return x ? supUnitCost(x) : num(l.cost); };
+const supLineCost = (l) => num(l.per) > 0 ? num(l.qty) * supLineUnit(l) / num(l.per) : 0;
+const supLines = (p) => (p.supplies || []).filter((l) => l && l.id);
+const suppliesCost = (p) => supLines(p).reduce((t, l) => t + supLineCost(l), 0);
+const supUsedIn = (id) => sortedProducts().filter(([, p]) => supLines(p).some((l) => l.id === id));
+const sortedSupplies = () => [...state.supplies.entries()].sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+const supCopy = (id, x) => ({ id, name: x.name || "", unit: x.unit || "", cat: x.category || "Other", cost: supUnitCost(x) });
+
+async function saveSupply(id, x) {
+  const body = { ...x, updatedAt: Date.now() };
+  state.supplies.set(id, body);
+  if (store) await store.collection("supplies").doc(id).set(body);
+  else persistLocal();
+}
+async function deleteSupply(id) {
+  const x = state.supplies.get(id); if (!x) return;
+  // Products that use it keep its last known cost, so their cost and price do not drop.
+  const keep = (l) => l.id === id ? { ...l, ...supCopy(id, x) } : l;
+  for (const [pid, p] of supUsedIn(id)) await saveProduct(pid, { ...p, supplies: p.supplies.map(keep) });
+  if (state.draft?.supplies) state.draft.supplies = state.draft.supplies.map(keep);
+  state.supplies.delete(id);
+  if (store) await store.collection("supplies").doc(id).delete();
+  else persistLocal();
+}
+function suppliesChanged() {
+  if (!$("view-supplies").hidden) renderSupplies();
+  if (!$("view-products").hidden) renderProducts();
+  renderSupLines(); renderCalc(); queueStoreSync();
+}
+
+/* page */
+function renderSupplies() {
+  const all = sortedSupplies(), q = $("supSearch").value.trim().toLowerCase();
+  const cats = SUP_CATS.filter((c) => all.some(([, x]) => (x.category || "Other") === c));
+  if (supFilter.cat !== "all" && !cats.includes(supFilter.cat)) supFilter.cat = "all";
+  $("supCats").innerHTML = ["all", ...cats].map((c) => `<button type="button" data-sc="${esc(c)}" aria-pressed="${supFilter.cat === c}">${c === "all" ? "All" : esc(c)}</button>`).join("");
+  $("supCats").hidden = cats.length < 2;
+  const used = all.filter(([id]) => supUsedIn(id).length).length;
+  $("supSum").textContent = all.length ? `${all.length} suppl${all.length === 1 ? "y" : "ies"} · ${used} linked to products` : "";
+  const items = all.filter(([, x]) => (supFilter.cat === "all" || (x.category || "Other") === supFilter.cat) && (!q || [x.name, x.vendor, x.note, x.category].join(" ").toLowerCase().includes(q)));
+  if (!all.length) {
+    $("supList").innerHTML = `<div class="empty"><b>${state.loaded ? "No supplies yet" : "Loading your supplies…"}</b>${state.loaded ? "Add the things you buy (blanks, film, ink, packaging). Then pick them in the Calculator to fill in a product's cost." : ""}</div>`;
+    return;
+  }
+  $("supList").innerHTML = SUP_CATS.map((c) => {
+    const rows = items.filter(([, x]) => (SUP_CATS.includes(x.category) ? x.category : "Other") === c);
+    return rows.length ? `<h3 class="sup-h">${esc(c)}</h3>` + rows.map(([id, x]) => {
+      const n = supUsedIn(id).length;
+      return `<button class="pitem" type="button" data-sup="${esc(id)}">
+        <span class="nm">${esc(x.name || "Untitled")}</span>
+        <span class="rt"><b class="num">${moneyU(supUnitCost(x))}</b><small class="hint" style="margin:0">per ${esc(perWord(x.unit))}</small></span>
+        <span class="meta num">${money(supTotal(x))} for ${esc(x.packQty)} ${esc(x.unit || "units")}${x.vendor ? " · " + esc(x.vendor) : ""} · ${n ? `used in ${n} product${n === 1 ? "" : "s"}` : "not used yet"}</span>
+      </button>`;
+    }).join("") : "";
+  }).join("") || `<div class="empty">No supplies match.</div>`;
+}
+$("supSearch").addEventListener("input", renderSupplies);
+$("supCats").addEventListener("click", (e) => { const b = e.target.closest("[data-sc]"); if (b) { supFilter.cat = b.dataset.sc; renderSupplies(); } });
+$("supList").addEventListener("click", (e) => { const b = e.target.closest("[data-sup]"); if (b) openSupply(b.dataset.sup); });
+$("supNew").onclick = () => openSupply(null);
+
+/* add / edit form */
+const SUP_FIELDS = ["name", "category", "price", "tax", "ship", "packQty", "unit", "vendor", "date", "note"];
+function openSupply(id, done) {
+  supEdit = id; supReturn = done || null; supFocus = document.activeElement;
+  const x = id ? state.supplies.get(id) : { name: "", category: SUP_CATS[0], price: "", tax: String(num(state.settings.taxPct)), ship: "0", packQty: "1", unit: "pieces", vendor: "", date: today(), note: "" };
+  if (!x) return;
+  $("s2_category").innerHTML = SUP_CATS.map((c) => `<option>${esc(c)}</option>`).join("");
+  SUP_FIELDS.forEach((f) => { $("s2_" + f).value = x[f] ?? ""; });
+  $("supTitle").textContent = id ? "Edit supply" : "New supply";
+  $("supDel").hidden = !id; $("supDel").textContent = "Delete supply"; delete $("supDel").dataset.armed;
+  const us = id ? supUsedIn(id) : [];
+  $("supUsed").hidden = !us.length;
+  $("supUsed").innerHTML = us.length ? `Used in <b>${us.map(([, p]) => esc(p.name || "Untitled")).join(", ")}</b>. Changing the cost updates ${us.length === 1 ? "this product" : "these products"}. Prices set by markup or margin move too, including on linked store listings.` : "";
+  supNote();
+  $("supDlg").hidden = false; document.body.style.overflow = "hidden"; $("supBody").scrollTop = 0;
+  $(id ? "supX" : "s2_name").focus();
+}
+function closeSupply() {
+  $("supDlg").hidden = true; document.body.style.overflow = ""; supReturn = null;
+  const f = supFocus; supFocus = null; try { if (f && f.isConnected) f.focus(); } catch {}
+}
+const supForm = () => Object.fromEntries(SUP_FIELDS.map((f) => [f, $("s2_" + f).value.trim()]));
+function supNote() {
+  const x = supForm(), c = supUnitCost(x);
+  $("supUnit").textContent = c > 0 ? `${money(supTotal(x))} in total ÷ ${num(x.packQty)} = ${moneyU(c)} per ${perWord(x.unit)}` : "Enter the price and how many are in the pack";
+}
+$("supFormEl").addEventListener("input", supNote);
+$("supFormEl").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const x = supForm();
+  if (!x.name) { toast("Give the supply a name first"); $("s2_name").focus(); return; }
+  if (!(num(x.price) >= 0) || x.price === "") { toast("Enter what you paid"); $("s2_price").focus(); return; }
+  if (!(num(x.packQty) > 0)) { toast("Enter how many are in the pack"); $("s2_packQty").focus(); return; }
+  ["price", "tax", "ship", "packQty"].forEach((f) => { x[f] = String(Math.max(0, num(x[f]))); });
+  const id = supEdit || "s" + newId().slice(1), done = supReturn;
+  try {
+    await saveSupply(id, { ...(state.supplies.get(id) || {}), ...x });
+    closeSupply(); if (done) done(id); suppliesChanged(); toast("Saved");
+  } catch { toast("Could not save. Try again."); }
+});
+$("supDel").onclick = async () => {
+  const b = $("supDel");
+  if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Tap again to delete"; setTimeout(() => { delete b.dataset.armed; b.textContent = "Delete supply"; }, 3500); return; }
+  try { await deleteSupply(supEdit); closeSupply(); suppliesChanged(); toast("Deleted"); } catch { toast("Could not delete"); }
+};
+$("supX").onclick = closeSupply;
+$("supDlg").addEventListener("click", (e) => { if (e.target === $("supDlg")) closeSupply(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("supDlg").hidden) { e.preventDefault(); closeSupply(); } });
+
+/* calculator: supplies used by this product */
+function supOptions(l) {
+  const all = sortedSupplies();
+  return `<option value="">Choose a supply</option>` + (l.id && !supOf(l) ? `<option value="${esc(l.id)}" selected>${esc(l.name || "Supply")} (removed)</option>` : "")
+    + SUP_CATS.map((c) => { const xs = all.filter(([, x]) => (SUP_CATS.includes(x.category) ? x.category : "Other") === c); return xs.length ? `<optgroup label="${esc(c)}">${xs.map(([id, x]) => `<option value="${esc(id)}"${id === l.id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</optgroup>` : ""; }).join("")
+    + `<option value="+new">+ New supply…</option>`;
+}
+function renderSupLines() {
+  const ls = state.draft?.supplies || [];
+  $("supLines").innerHTML = ls.map((l, i) => `<div class="sup-line" data-sl="${i}">
+    <label class="f"><span>Supply</span><select class="in" data-sf="id">${supOptions(l)}</select></label>
+    <div class="row"><label class="f"><span data-sunit>Amount used</span><input class="in num" data-sf="qty" inputmode="decimal" value="${esc(l.qty ?? "1")}"></label><label class="f"><span>Makes (items)</span><input class="in num" data-sf="per" inputmode="decimal" value="${esc(l.per ?? "1")}"></label></div>
+    <div class="sup-foot"><span class="num" data-snote></span><button class="btn danger" type="button" data-sdel="${i}">Remove</button></div></div>`).join("");
+  updateSupNotes();
+}
+function updateSupNotes() {
+  const ls = state.draft?.supplies || [];
+  document.querySelectorAll("#supLines [data-sl]").forEach((row) => {
+    const l = ls[+row.dataset.sl]; if (!l) return;
+    const u = supOf(l)?.unit || l.unit;
+    row.querySelector("[data-sunit]").textContent = l.id && u ? `Used (${u})` : "Amount used";
+    row.querySelector("[data-snote]").innerHTML = l.id ? `<b>${moneyU(supLineCost(l))}</b> per item` : "Pick a supply";
+  });
+  const p = state.draft || {}, r = calc(p), has = (c) => supLines(p).some((l) => (supOf(l)?.category || l.cat) === c), dup = [];
+  if (has("Ink") && r.ink > 0) dup.push("ink (also entered under Process)");
+  if (has("Packaging") && num(p.packaging) > 0) dup.push("packaging (also in Packaging / unit)");
+  if ((has("Blanks") || has("Film & transfer")) && r.blank > 0) dup.push("material (also in Pack cost)");
+  $("supDup").hidden = !dup.length;
+  $("supDup").textContent = dup.length ? "Check for double counting: " + dup.join(", ") + ". Keep only one if they are the same thing." : "";
+  const miss = [];
+  if (!(r.blank > 0) && !has("Blanks") && !has("Film & transfer")) miss.push("blank or material");
+  if (r.uv && !(r.ink > 0) && !has("Ink")) miss.push("ink");
+  if (r.uv && !(r.uvMachine > 0)) miss.push("print time");
+  if (r.laser && !(r.laserMachine > 0)) miss.push("laser time");
+  if (!(num(p.packaging) > 0) && !has("Packaging")) miss.push("packaging");
+  if (!(r.labor > 0)) miss.push("labor");
+  $("covNote").hidden = !(p.name || r.cost > 0);
+  $("covNote").innerHTML = miss.length ? `<b>Not counted yet:</b> ${miss.join(", ")}.` : "Material, machine time, packaging and labor all have a cost.";
+}
+$("supAdd").onclick = () => {
+  (state.draft.supplies = state.draft.supplies || []).push({ id: "", qty: "1", per: "1" });
+  markDirty(); renderSupLines(); renderCalc();
+  const s = $("supLines").querySelectorAll("select"); s[s.length - 1]?.focus();
+};
+$("supLines").addEventListener("input", (e) => {
+  const f = e.target.dataset.sf, row = e.target.closest("[data-sl]"); if (!row || (f !== "qty" && f !== "per")) return;
+  state.draft.supplies[+row.dataset.sl][f] = e.target.value; markDirty(); renderCalc();
+});
+$("supLines").addEventListener("change", (e) => {
+  const row = e.target.closest("[data-sl]"); if (!row || e.target.dataset.sf !== "id") return;
+  const l = state.draft.supplies[+row.dataset.sl];
+  const pick = (id) => { Object.assign(l, supCopy(id, state.supplies.get(id))); markDirty(); renderSupLines(); renderCalc(); };
+  if (e.target.value === "+new") { e.target.value = l.id || ""; openSupply(null, pick); return; }
+  if (state.supplies.has(e.target.value)) pick(e.target.value);
+  else if (!e.target.value) { ["id", "name", "unit", "cat", "cost"].forEach((k) => delete l[k]); l.id = ""; markDirty(); renderSupLines(); renderCalc(); }
+});
+$("supLines").addEventListener("click", (e) => { const b = e.target.closest("[data-sdel]"); if (!b) return; state.draft.supplies.splice(+b.dataset.sdel, 1); markDirty(); renderSupLines(); renderCalc(); });
+
+function exportSupplies() {
+  const rows = sortedSupplies().map(([id, x]) => [x.name, x.category, x.vendor || "", x.date || "", c2(x.price), num(x.tax), c2(x.ship), c2(supTotal(x)), num(x.packQty), x.unit || "", supUnitCost(x).toFixed(4), supUsedIn(id).map(([, p]) => p.name).join("; "), x.note || ""]);
+  downloadCsv("supplies", csvOf(["Supply", "Category", "Vendor", "Bought", "Price", "Tax %", "Shipping", "Total paid", "Pack contains", "Unit", "Cost per unit", "Used in", "Note"], rows));
+}
+$("ex_supplies").onclick = exportSupplies;
+
 /* ---------- boot ---------- */
 function applyRemote() {
   fillSelect();
@@ -2766,6 +3037,7 @@ function applyRemote() {
   }
   renderCalc();
   if (!$("view-products").hidden) renderProducts();
+  if (!$("view-supplies").hidden) renderSupplies();
   if (!$("view-orders").hidden) renderOrders();
   if (!$("view-home").hidden) renderHome();
 }
@@ -2775,6 +3047,7 @@ function bootLocal(msg) {
   $("localBanner").hidden = false;
   state.settings = { ...DEFAULT_SETTINGS, ...local.read("settings", {}) };
   state.products = new Map(local.read("products", []));
+  state.supplies = new Map(local.read("supplies", []));
   state.orders = local.read("orders", []);
   home.expenses = local.read("expenses", []);
   state.loaded = true;
@@ -2935,7 +3208,7 @@ function showAuth(sb, mode = "in", msg = "", err = false) {
 
 /* ---------- backup ---------- */
 $("exportBtn").onclick = async () => {
-  const out = { app: "prajo-pricing", version: 1, settings: state.settings, products: Object.fromEntries(state.products), orders: Object.fromEntries(state.orders.map(({ id, ...o }) => [id, o])) };
+  const out = { app: "prajo-pricing", version: 1, settings: state.settings, products: Object.fromEntries(state.products), supplies: Object.fromEntries(state.supplies), orders: Object.fromEntries(state.orders.map(({ id, ...o }) => [id, o])) };
   await saveFile(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }), `prajo-backup-${today()}.json`, "application/json");
 };
 let pendingImport = null;
@@ -2954,6 +3227,7 @@ $("importMsg").addEventListener("click", async (e) => {
   if (e.target.id !== "importGo" || !pendingImport) return;
   const d = pendingImport; pendingImport = null;
   if (d.settings) { state.settings = { ...DEFAULT_SETTINGS, ...d.settings }; store ? await store.doc("app/settings").set(state.settings) : persistLocal(); }
+  for (const [id, x] of Object.entries(d.supplies || {})) await saveSupply(id, x);
   for (const [id, p] of Object.entries(d.products || {})) await saveProduct(id, p);
   for (const [id, o] of Object.entries(d.orders || {})) {
     if (store) await store.collection("orders").doc(id).set(o);
@@ -3068,6 +3342,10 @@ async function mfaGate(sb) {
   syncStatus();
   db.refresh();
   let gotProducts = false;
+  db.collection("supplies").onSnapshot((snap) => {   // before products, so costs are right the first time
+    state.supplies = new Map(snap.docs.map((d) => [d.id, d.data()]));
+    if (state.loaded) suppliesChanged();
+  }, () => {});
   db.doc("app/settings").onSnapshot((snap) => {
     if (snap.exists) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(JSON.stringify(snap.data())) };
     if (!$("view-settings").hidden) fillSettings();
