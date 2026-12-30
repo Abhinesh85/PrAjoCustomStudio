@@ -628,7 +628,7 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
             <button type="button" data-proc="both" aria-pressed="false">Both</button>
             <button type="button" data-proc="none" aria-pressed="false">Other</button>
           </div>
-          <div class="stack" id="uvFields">
+          <div class="stack" id="uvFields"><div class="stack" id="uvUnit">
             <div class="row">
               <label class="f"><span>Ink cost from printer ($)</span><input class="in num" id="p_inkCost" inputmode="decimal" placeholder="e.g. 0.2048"></label>
               <label class="f"><span>UV print time / unit (min)</span><input class="in num" id="p_uvMinutes" inputmode="decimal"></label>
@@ -639,15 +639,33 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
               <div></div>
             </div>
             <p class="hint" id="inkMlHint">Only used when the ink cost is empty. Add up all six channels (C, M, Y, K, W, V) and the app prices it at your $/ml from Settings.</p>
-          </div>
-          <div class="stack" id="laserFields">
+          </div></div>
+          <div class="stack" id="laserFields"><div class="stack" id="laserUnit">
             <div class="row">
               <label class="f"><span>Laser run time / unit (min)</span><input class="in num" id="p_laserMinutes" inputmode="decimal"></label>
               <div></div>
             </div>
             <p class="hint">Laser time is how long the job runs on the machine. Your own time goes under Labor.</p>
-          </div>
+          </div></div>
           <div class="pill-note num" id="machineNote"></div>
+        </div>
+
+        <div class="card" id="jobCard">
+          <h2>Print job</h2>
+          <label class="toggle"><input type="checkbox" id="j_on"><span>Cost a whole print <small>Enter one full print or laser run and the app shares it between the pieces</small></span></label>
+          <div class="stack" id="jobFields" hidden>
+            <label class="f"><span>Pieces on one print</span><input class="in num" id="j_pieces" inputmode="decimal"></label>
+            <div class="stack" id="jobUv">
+              <div class="row"><label class="f"><span>Print time: minutes</span><input class="in num" id="j_uvMin" inputmode="decimal"></label><label class="f"><span>Seconds</span><input class="in num" id="j_uvSec" inputmode="decimal"></label></div>
+              <div class="row"><label class="f"><span>Ink cost, whole print ($)</span><input class="in num" id="j_ink" inputmode="decimal" placeholder="e.g. 1.9265"></label><label class="f"><span>Or total ink (ml)</span><input class="in num" id="j_ml" inputmode="decimal"></label></div>
+              <p class="hint" style="margin:0">Copy <b>Cost</b> and <b>Estimated time</b> from the print preview exactly as shown. The ml is only used when the ink cost is empty.</p>
+            </div>
+            <div class="row" id="jobLaser"><label class="f"><span>Laser time: minutes</span><input class="in num" id="j_laserMin" inputmode="decimal"></label><label class="f"><span>Seconds</span><input class="in num" id="j_laserSec" inputmode="decimal"></label></div>
+            <div class="row"><label class="f"><span>Setup minutes / print</span><input class="in num" id="j_setup" inputmode="decimal"></label><label class="f"><span>Hands-on minutes / piece</span><input class="in num" id="j_each" inputmode="decimal"></label></div>
+            <p class="hint" style="margin:0">Setup is your time once per print: loading, aligning, cleaning up. Per piece is time each item needs: wiping, peeling, packing. Don't count time the printer runs by itself.</p>
+            <div class="pill-note num" id="jobNote"></div>
+            <div class="stack" id="jobMove" hidden><p class="hint" id="jobMoveTxt" style="margin:0"></p><button class="btn ghost" type="button" id="jobKeep">Keep the old prices</button></div>
+          </div>
         </div>
 
         <div class="card">
@@ -676,7 +694,7 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
         <div class="card">
           <h2>Labor</h2>
           <div class="row">
-            <label class="f"><span>Hands-on minutes / unit</span><input class="in num" id="p_minutes" inputmode="decimal"></label>
+            <label class="f" id="minutesUnit"><span>Hands-on minutes / unit</span><input class="in num" id="p_minutes" inputmode="decimal"></label>
             <label class="f"><span>Labor $ / hour</span><input class="in num" id="p_laborRate" inputmode="decimal" placeholder="default"></label>
           </div>
           <p class="hint" id="laborHint">Leave the rate empty to use your default from Settings.</p>
@@ -765,6 +783,12 @@ table.rep tbody tr:last-child td { border-bottom: 0; }
           <div class="charm num" id="pcCalc"></div>
         </div>
         <div id="tiers" class="stack"></div>
+        <div class="card" id="jobQtyCard" hidden>
+          <h2>Cost by order size</h2>
+          <div class="tbl-wrap"><table class="t" id="jobTbl"></table></div>
+          <label class="f"><span>Check another quantity</span><input class="in num" id="j_qty" inputmode="numeric" placeholder="e.g. 100"></label>
+          <p class="hint" id="jobHint" style="margin:0"></p>
+        </div>
         <div class="card">
           <h2>Bulk &amp; Etsy</h2>
           <div class="tbl-wrap">
@@ -1394,7 +1418,7 @@ function setProc(proc) {
   $("engCard").hidden = !(proc === "laser" || proc === "both");
 }
 document.querySelectorAll("[data-proc]").forEach((b) => b.addEventListener("click", () => {
-  state.draft.process = b.dataset.proc; setProc(b.dataset.proc); markDirty(); renderCalc();
+  state.draft.process = b.dataset.proc; setProc(b.dataset.proc); writeJob(); markDirty(); renderCalc();
 }));
 
 function writeInputs() {
@@ -1406,6 +1430,7 @@ function writeInputs() {
   setMode(d.mode, false);
   renderVariants();
   renderSupLines();
+  writeJob();
 }
 function setMode(mode, convert) {
   const d = state.draft;
@@ -1498,12 +1523,12 @@ function renderCalc() {
   $("breakdown").innerHTML = [
     (r.blank > 0 || !supLines(d).length) && ["Blank", r.blank],
     ...supLines(d).map((l) => [esc(supOf(l)?.name || l.name || "Supply"), supLineCost(l)]),
-    r.uv && [r.inkFromPrinter ? "UV ink (from printer)" : `UV ink (${num(d.inkMl)} ml)`, r.ink],
-    r.uv && [`UV printer (${num(d.uvMinutes)} min)`, r.uvMachine],
-    r.laser && [`Laser (${num(d.laserMinutes)} min)`, r.laserMachine],
+    r.uv && [r.inkFromPrinter ? "UV ink (from printer)" : `UV ink (${jobMin(d.inkMl)} ml)`, r.ink],
+    r.uv && [`UV printer (${jobMin(d.uvMinutes)} min)`, r.uvMachine],
+    r.laser && [`Laser (${jobMin(d.laserMinutes)} min)`, r.laserMachine],
     r.waste > 0 && [`Failed-print allowance (${num(state.settings.waste)}%)`, r.waste],
     ["Packaging", num(d.packaging)], ["Overhead", num(d.overhead)],
-    [`Labor (${num(d.minutes)} min)`, r.labor], ["Total cost", r.cost],
+    [`Labor (${jobMin(d.minutes)} min)`, r.labor], ["Total cost", r.cost],
   ].filter(Boolean).map(([k, v]) => `<div><span>${k}</span><span>${money(v)}</span></div>`).join("");
 
   const disc = r.manual ? 0 : num(d.discount);
@@ -1565,6 +1590,7 @@ function renderCalc() {
   renderMarket();
   updateVarNotes();
   updateSupNotes();
+  renderJob(r);
   renderOverheadHint();
 }
 
@@ -2975,7 +3001,8 @@ function renderSupLines() {
   const ls = state.draft?.supplies || [];
   $("supLines").innerHTML = ls.map((l, i) => `<div class="sup-line" data-sl="${i}">
     <label class="f"><span>Supply</span><select class="in" data-sf="id">${supOptions(l)}</select></label>
-    <div class="row"><label class="f"><span data-sunit>Amount used</span><input class="in num" data-sf="qty" inputmode="decimal" value="${esc(l.qty ?? "1")}"></label><label class="f"><span>Makes (items)</span><input class="in num" data-sf="per" inputmode="decimal" value="${esc(l.per ?? "1")}"></label></div>
+    <div class="row"><label class="f"><span data-sunit>Amount used</span><input class="in num" data-sf="qty" inputmode="decimal" value="${esc(l.qty ?? "1")}"></label><label class="f"><span>Makes (items)</span><input class="in num" data-sf="per" inputmode="decimal" value="${esc(l.per ?? "1")}"${jobOn(state.draft) && l.print ? " disabled" : ""}></label></div>
+    ${jobOn(state.draft) ? `<label class="toggle"><input type="checkbox" data-sprint${l.print ? " checked" : ""}><span>Amount is for the whole print <small>Shared between all its pieces</small></span></label>` : ""}
     <div class="sup-foot"><span class="num" data-snote></span><button class="btn danger" type="button" data-sdel="${i}">Remove</button></div></div>`).join("");
   updateSupNotes();
 }
@@ -3013,6 +3040,11 @@ $("supLines").addEventListener("input", (e) => {
   state.draft.supplies[+row.dataset.sl][f] = e.target.value; markDirty(); renderCalc();
 });
 $("supLines").addEventListener("change", (e) => {
+  if (e.target.matches("[data-sprint]")) {
+    const l = state.draft.supplies[+e.target.closest("[data-sl]").dataset.sl];
+    if (e.target.checked) l.print = true; else delete l.print;
+    jobChanged(); renderSupLines(); return;
+  }
   const row = e.target.closest("[data-sl]"); if (!row || e.target.dataset.sf !== "id") return;
   const l = state.draft.supplies[+row.dataset.sl];
   const pick = (id) => { Object.assign(l, supCopy(id, state.supplies.get(id))); markDirty(); renderSupLines(); renderCalc(); };
@@ -3027,6 +3059,97 @@ function exportSupplies() {
   downloadCsv("supplies", csvOf(["Supply", "Category", "Vendor", "Bought", "Price", "Tax %", "Shipping", "Total paid", "Pack contains", "Unit", "Cost per unit", "Used in", "Note"], rows));
 }
 $("ex_supplies").onclick = exportSupplies;
+
+/* ---------- print jobs: cost a whole print (or laser run), then share it between the pieces ----------
+   A product keeps job { on, pieces, ink, ml, uvMin, uvSec, laserMin, laserSec, setup, each } with the numbers of ONE full print.
+   jobApply() turns them into the normal per-unit fields (inkCost, uvMinutes, minutes...), so calc(), versions, the store sync
+   and older copies of the app all get the same cost without knowing about print jobs. */
+const JOB_FIELDS = ["pieces", "ink", "ml", "uvMin", "uvSec", "laserMin", "laserSec", "setup", "each"];
+const jobOn = (p) => !!(p && p.job && p.job.on);
+const jobPos = (v) => Math.max(0, num(v));
+const jobPieces = (j) => Math.max(1, Math.floor(jobPos(j.pieces)));
+const jobStr = (n) => String(Math.round(n * 1e6) / 1e6);
+const jobMin = (n) => String(Math.round(num(n) * 100) / 100);
+function jobUnit(j) {
+  const n = jobPieces(j), ink = jobPos(j.ink);
+  return {
+    inkCost: ink > 0 ? jobStr(ink / n) : "", inkMl: jobStr(jobPos(j.ml) / n),
+    uvMinutes: jobStr((jobPos(j.uvMin) + jobPos(j.uvSec) / 60) / n), laserMinutes: jobStr((jobPos(j.laserMin) + jobPos(j.laserSec) / 60) / n),
+    minutes: jobStr(jobPos(j.setup) / n + jobPos(j.each)),
+  };
+}
+function jobApply(d) {
+  if (!jobOn(d)) return;
+  Object.assign(d, jobUnit(d.job));
+  (d.supplies || []).forEach((l) => { if (l.print) l.per = String(jobPieces(d.job)); });
+}
+// The same product when an order of q pieces is made on its own: setup and per-print supplies count once for every print started.
+function jobAt(p, q) {
+  const j = p.job, prints = Math.ceil(q / jobPieces(j));
+  return { prints, p: { ...p, finalPrice: "", minutes: String((prints * jobPos(j.setup) + q * jobPos(j.each)) / q),
+    supplies: (p.supplies || []).map((l) => l.print ? { ...l, qty: String(num(l.qty) * prints), per: String(q) } : l) } };
+}
+function jobStart(d) {
+  const old = d.job, cur = { inkCost: d.inkCost, inkMl: d.inkMl, uvMinutes: d.uvMinutes, laserMinutes: d.laserMinutes, minutes: d.minutes };
+  const u = old && jobUnit(old);
+  if (u && Object.keys(cur).every((k) => Math.abs(num(cur[k]) - num(u[k])) < 1e-6)) { old.on = true; return; }   // nothing changed since: bring the print back
+  d.job = { on: true, pieces: "1", ink: d.inkCost || "", ml: num(d.inkMl) > 0 ? String(d.inkMl) : "", uvMin: String(d.uvMinutes ?? "0"), uvSec: "0", laserMin: String(d.laserMinutes ?? "0"), laserSec: "0", setup: "0", each: String(d.minutes ?? "0") };
+}
+function writeJob() {
+  const d = state.draft, on = jobOn(d), uv = d.process === "uv" || d.process === "both", laser = d.process === "laser" || d.process === "both";
+  $("j_on").checked = on; $("jobFields").hidden = !on;
+  $("uvUnit").hidden = on; $("laserUnit").hidden = on; $("minutesUnit").hidden = on;
+  $("jobUv").hidden = !uv; $("jobLaser").hidden = !laser;
+  if (on) JOB_FIELDS.forEach((f) => { const el = $("j_" + f); if (document.activeElement !== el) el.value = d.job[f] ?? ""; });
+}
+function jobChanged() { jobApply(state.draft); markDirty(); renderCalc(); }
+$("j_on").addEventListener("change", (e) => {
+  const d = state.draft;
+  if (e.target.checked) jobStart(d);
+  else { d.job.on = false; (d.supplies || []).forEach((l) => { delete l.print; }); }
+  jobApply(d); markDirty(); writeInputs(); renderCalc();
+});
+JOB_FIELDS.forEach((f) => $("j_" + f).addEventListener("input", (e) => {
+  state.draft.job[f] = e.target.value; jobChanged();
+  if (f === "pieces") document.querySelectorAll("#supLines [data-sl]").forEach((row) => { const l = state.draft.supplies[+row.dataset.sl]; if (l?.print) row.querySelector('[data-sf="per"]').value = l.per; });
+}));
+$("j_qty").addEventListener("input", () => renderJob(calc(state.draft)));
+
+function renderJob(r) {
+  const d = state.draft, on = jobOn(d);
+  $("jobQtyCard").hidden = !on;
+  if (!on) { $("jobMove").hidden = true; return; }
+  const j = d.job, n = jobPieces(j), bad = !(num(j.pieces) >= 1) || num(j.pieces) !== Math.floor(num(j.pieces));
+  const bits = [];
+  if (r.uv) bits.push(`ink ${moneyU(r.ink)}`, `printer ${moneyU(r.uvMachine)} (${jobMin(d.uvMinutes)} min)`);
+  if (r.laser) bits.push(`laser ${moneyU(r.laserMachine)} (${jobMin(d.laserMinutes)} min)`);
+  bits.push(`labor ${moneyU(r.labor)} (${jobMin(d.minutes)} min)`);
+  $("jobNote").textContent = bad ? "Enter how many pieces are on the print, as a whole number" : `Each of the ${n} piece${n === 1 ? "" : "s"}: ` + bits.join(" · ");
+  $("jobNote").classList.toggle("bad", bad);
+
+  // What saving would do to prices that follow the markup or margin.
+  const was = state.currentId && state.products.get(state.currentId), moves = [];
+  if (was) {
+    const w = draftFrom(was), a = calc(w), cents = (x) => Math.round(x * 100);
+    if (a.sell > 0 && cents(a.sell) !== cents(r.sell)) moves.push(["Selling price", a.sell, r.sell]);
+    (d.variants || []).forEach((v, i) => { const o = (w.variants || [])[i]; if (!o || o.name !== v.name) return; const x = variantCalc(w, o, a).sell, y = variantCalc(d, v, r).sell; if (x > 0 && cents(x) !== cents(y)) moves.push([v.name || "Version " + (i + 1), x, y]); });
+  }
+  $("jobMove").hidden = !moves.length;
+  $("jobMoveTxt").innerHTML = moves.length ? `<b>Saving changes ${moves.length === 1 ? "a price" : "prices"}:</b> ` + moves.map(([k, x, y]) => `${esc(k)} ${money(x)} → ${money(y)}`).join(", ") + ". Linked store listings follow." : "";
+
+  const extra = Math.floor(num($("j_qty").value)), qs = [...new Set([1, n, 10, 25, 50, ...(extra >= 1 && extra <= 100000 ? [extra] : [])])].sort((a, b) => a - b);
+  $("jobTbl").innerHTML = `<thead><tr><th>Qty</th><th>Prints</th><th>Cost</th><th>Suggest</th><th>Profit</th></tr></thead><tbody>` + qs.map((q) => {
+    const x = jobAt(d, q), c = calc(x.p), prof = r.sell - c.cost - r.fee;
+    return `<tr><td>${q === n ? `<b>${q}</b>` : q}</td><td>${x.prints}</td><td>${money(c.cost)}</td><td>${c.sell > 0 ? money(c.sell) : "–"}</td><td class="${prof < 0 ? "bad" : "good"}">${money(prof)}</td></tr>`;
+  }).join("") + "</tbody>";
+  $("jobHint").textContent = `Amounts are per piece. Profit is at your ${money(r.sell)} price. Each row is an order made on its own. ${(d.variants || []).length ? "Pieces are single items, not sets. " : ""}The product's saved cost uses a full print of ${n}, so a smaller order costs more per piece. Suggested prices use your ${num(d.pct)}% ${d.mode === "margin" ? "margin" : "markup"}${num(d.discount) ? ` and ${num(d.discount)}% discount` : ""} and are not saved.`;
+}
+$("jobKeep").onclick = () => {
+  const d = state.draft, w = draftFrom(state.products.get(state.currentId)), a = calc(w), r = calc(d), c = (x) => (Math.round(x * 100) / 100).toFixed(2);
+  if (a.sell > 0 && c(a.sell) !== c(r.sell)) d.finalPrice = c(a.sell);
+  (d.variants || []).forEach((v, i) => { const o = (w.variants || [])[i]; if (!o || o.name !== v.name) return; const x = variantCalc(w, o, a).sell; if (x > 0 && c(x) !== c(variantCalc(d, v, r).sell)) v.price = c(x); });
+  markDirty(); renderVariants(); renderCalc(); toast("Kept the old prices");
+};
 
 /* ---------- boot ---------- */
 function applyRemote() {
